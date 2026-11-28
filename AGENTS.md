@@ -142,6 +142,9 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **18.11. 12:44 Einstellungen zusammengelegt:** Im laufenden Training gibt es nur noch EIN Fenster pro Übung: das •••-Menü (`sMenu`) enthält jetzt auch den Abschnitt „Geräte-Einstellung“ (`gearBody(name)`, Anker `#gearsec`) vor „Aktionen“. Der Einstellung-Knopf auf der Karte (`gearBtn(n,i)`) öffnet dasselbe Menü und scrollt zur Geräte-Einstellung. `gearName()` liefert den Übungsnamen für Eingaben/Fotos aus `gear`- oder `menu`-Sheet. Das eigene `gear`-Sheet gibt es nur noch ausserhalb des Trainings (Übungen-Reiter).
 
+### Erledigt 28.11. (APPV „28.11. 15:19")
+- **Modus „Anderes Gym“** (`S.active.away`, am Training gespeichert als `away`): Start über Routine antippen → „Im anderen Gym starten“ (`rv-start` mit `data-away`) oder im laufenden Training Chip „Anderes Gym?“ unter dem Namen (`away-toggle`). Pro Übung Kasten `.awaybox` (`awayBox`): „Ziel: Unterkategorie · Hauptmuskeln“ der Original-Übung, bis 4 Tausch-Chips (`awayAlts`: gleiche Gruppe zuerst, nur gleiche Rubrik) + „Mehr …“ (Ersetzen-Picker, sucht ab Original). Tausch = `replaceEx(i,name)` (auch vom Picker genutzt): neue Übung bekommt `orig`, behält Ziel-Wdh. der Routine, Gewichte aus eigenem Verlauf (`applyGoalsEx`, leere Sätze vom Satz davor), „↺ zurück“ zur Original-Übung. Beim „Routine überarbeiten“ bleiben getauschte Übungen in der Routine wie vorher (`orig` → altes Routinen-Element), getauschte Übungen bekommen ihren eigenen Verlauf.
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
