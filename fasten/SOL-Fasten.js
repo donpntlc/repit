@@ -11,6 +11,11 @@
 
 const APP_URL = "https://donpntlc.github.io/repit/fasten/";
 
+// Kasten hinter dem Sperrbildschirm-Widget.
+// false = Text steht frei auf dem Hintergrundbild (wie das Datum).
+// true  = iOS zeichnet die getoente Flaeche dahinter (besser auf hellen Bildern).
+const KASTEN = false;
+
 const GOLD  = new Color("#c9a24a");
 const BONE  = new Color("#f2eee5");
 const MUTED = new Color("#a39e92");
@@ -94,8 +99,8 @@ w.url = APP_URL;
 
 // ---------- Sperrbildschirm ----------
 if (fam === "accessoryRectangular") {
-  w.addAccessoryWidgetBackground = true;
-  w.setPadding(2,4,2,4);
+  w.addAccessoryWidgetBackground = KASTEN;
+  w.setPadding(0,2,0,2);
 
   let z1 = w.addText(datumKurz() + (H.imFasten ? "  ·  Tag " + H.tag + "/40" : ""));
   z1.font = Font.semiboldSystemFont(11);
@@ -115,7 +120,7 @@ if (fam === "accessoryRectangular") {
   z3.minimumScaleFactor = 0.7;
 
 } else if (fam === "accessoryCircular") {
-  w.addAccessoryWidgetBackground = true;
+  w.addAccessoryWidgetBackground = true; // rund ohne Kasten sieht leer aus
   w.setPadding(0,0,0,0);
   let st = w.addStack();
   st.layoutVertically();
