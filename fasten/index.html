@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOL Fasten</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOL Fasten">
+<link rel="apple-touch-icon" href="../sol-gym/sol-v2-icon-180.png">
+<link rel="icon" type="image/png" href="../sol-gym/sol-v2-icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c;
+  --card:#141416;
+  --line:#2a2a2e;
+  --bone:#f2eee5;
+  --muted:#a39e92;
+  --gold:#c9a24a;
+  --water:#5b7f9e;
+  --oil:#c9a24a;
+  --fish:#7a9e6b;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--bone);
+  font-family:-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  overscroll-behavior:none}
+body{padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 48px);
+  max-width:620px;margin:0 auto}
+
+/* wordmark */
+.mark{display:flex;align-items:center;line-height:1;letter-spacing:.03em;
+  font-family:'Cinzel',serif;font-weight:600;font-size:34px;justify-content:center}
+.mark span{color:var(--bone)}
+.mark i{display:inline-block;width:14px;height:4px;background:var(--gold);margin:4px 9px 0}
+.mark em{font-style:normal;color:var(--gold)}
+.sub{text-align:center;color:var(--muted);font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;margin:10px 0 26px}
+
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--card);
+  padding:16px;margin-bottom:12px}
+h2{font-family:'Cinzel',serif;font-weight:500;font-size:15px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold);margin:28px 0 12px;padding-left:2px}
+h3{font-size:13.5px;font-weight:600;color:var(--bone);margin:18px 0 8px}
+p{font-size:14.5px;line-height:1.55;color:var(--bone);margin:0 0 10px}
+.mut{color:var(--muted);font-size:13px;line-height:1.5}
+a{color:var(--gold)}
+
+/* today */
+#today{border-color:rgba(201,162,74,.55);text-align:center;padding:22px 16px}
+#tdate{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#tstage{font-family:'Cinzel',serif;font-size:30px;font-weight:600;letter-spacing:.04em;margin:8px 0 2px}
+#trule{font-size:14px;color:var(--bone);margin-top:8px;line-height:1.5}
+#tmeta{font-size:12.5px;color:var(--muted);margin-top:16px;padding-top:12px;
+  border-top:1px solid var(--line)}
+.tl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+  margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:9px 0 0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px}
+.chip svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;
+  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chip.y{color:var(--bone);border-color:rgba(201,162,74,.45);
+  background:rgba(201,162,74,.07)}
+.chip.y svg{stroke:var(--gold)}
+.chip.y:after{content:'\2713';color:var(--gold);font-size:12px;margin-left:2px}
+.chip.n{color:#b06a5e;border-color:rgba(176,106,94,.45);
+  background:rgba(176,106,94,.07)}
+.chip.n svg{stroke:#b06a5e}
+.chip.n span{text-decoration:line-through;text-decoration-thickness:1px}
+.chip.n:after{content:'\2715';color:#b06a5e;font-size:11px;margin-left:2px}
+.tl.yes{color:var(--gold)}
+.tl.no{color:#b06a5e}
+
+/* legend */
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);
+  padding:2px 2px 14px}
+.leg b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;
+  vertical-align:middle}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .hd{font-size:10.5px;color:var(--muted);text-align:center;letter-spacing:.06em;
+  padding-bottom:2px}
+.d{border:1px solid var(--line);border-radius:10px;background:#101012;
+  aspect-ratio:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;cursor:pointer;position:relative;transition:.12s}
+.d.pad{border:0;background:transparent;cursor:default}
+.d .num{font-size:14px;font-weight:600;letter-spacing:.01em}
+.d .dot{width:7px;height:7px;border-radius:50%}
+.d.water .dot{background:var(--water)}
+.d.oil   .dot{background:var(--oil)}
+.d.fish  .dot{background:var(--fish)}
+.d.star:after{content:'';position:absolute;top:5px;right:5px;width:4px;height:4px;
+  border-radius:50%;background:var(--gold)}
+.d.on{border-color:var(--gold);background:#1a1813}
+.d.today{box-shadow:inset 0 0 0 1px var(--gold)}
+.d.past .num,.d.past .dot{opacity:.32}
+#detail{margin-top:12px;font-size:13.5px;line-height:1.55;color:var(--bone);
+  border-top:1px solid var(--line);padding-top:12px;min-height:42px}
+#detail .dl{color:var(--gold);font-weight:600}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+th.c,td.c{text-align:center;width:44px;padding-left:2px;padding-right:2px}
+td.ok{color:var(--gold);font-size:15px}
+td.nope{color:#b06a5e;font-size:14px}
+.sub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* shopping list */
+.chk{display:flex;align-items:flex-start;gap:11px;padding:11px 2px;
+  border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.chk:last-child{border-bottom:0}
+.chk .box{flex:0 0 18px;width:18px;height:18px;border:1px solid var(--gold);
+  border-radius:5px;margin-top:1px;position:relative}
+.chk.done .box:after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;
+  border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  transform:rotate(42deg)}
+.chk.done .lbl{color:var(--muted);text-decoration:line-through}
+.chk .amt{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap;
+  padding-left:10px}
+.sum{display:flex;justify-content:space-between;padding:14px 2px 2px;
+  font-size:13.5px;color:var(--muted)}
+.sum b{color:var(--gold)}
+
+ol,ul{margin:0 0 10px;padding-left:20px;font-size:14.5px;line-height:1.6}
+li{margin-bottom:6px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px;
+  padding-top:10px;border-top:1px solid var(--line)}
+.v{border-left:2px solid var(--gold);padding:1px 0 1px 13px;margin:0 0 17px}
+.v:last-child{margin-bottom:0}
+.v .ref{font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.1em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+h2.sec{cursor:pointer;user-select:none;-webkit-user-select:none;display:flex;
+  align-items:center;gap:9px}
+ h2.sec:after{content:'';flex:0 0 auto;width:6px;height:6px;
+  border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);
+  transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+h2.sec.open:after{transform:rotate(-135deg);margin-top:3px}
+.hidden{display:none}
+.tabs{display:flex;gap:4px;position:sticky;top:0;z-index:50;background:var(--bg);
+  padding:8px 0 10px;margin:2px 0 4px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);
+  font-family:'Cinzel',serif;font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;padding:10px 2px;cursor:pointer;border-radius:9px;
+  -webkit-tap-highlight-color:transparent}
+.tabs button.on{color:var(--gold);background:var(--card)}
+.allsec{font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gold);cursor:pointer;user-select:none;
+  -webkit-user-select:none;text-align:center;border:1px solid var(--line);
+  border-radius:var(--r);padding:13px;margin:4px 0 8px;background:var(--card)}
+.v .txt{font-size:14.5px;line-height:1.55;color:var(--bone)}
+.v .par{font-size:14.5px;line-height:1.55;color:var(--bone);font-style:italic}
+.v .mean{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:5px}
+.tr{text-align:center;color:var(--muted);font-size:11.5px;letter-spacing:.06em;
+  margin:-8px 0 20px}
+footer{text-align:center;color:var(--muted);font-size:11.5px;letter-spacing:.08em;
+  margin-top:34px;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<div class="mark"><span>SOL</span><i></i><em>GYM</em></div>
+<div class="sub">Božićni post · 28.11.2026 – 6.1.2027</div>
+
+<div class="card" id="today">
+  <div id="tdate">—</div>
+  <div id="tstage">—</div>
+  <div id="trule">—</div>
+  <div class="tl yes" id="lyes">Heute erlaubt</div>
+  <div class="chips" id="cyes"></div>
+  <div class="tl no" id="lno">Heute nicht erlaubt</div>
+  <div class="chips" id="cno"></div>
+  <div id="tmeta">—</div>
+</div>
+
+<h2>Das Wichtigste: Zeit mit Gott</h2>
+<div class="card">
+<p>Das Fasten ist das Mittel, nicht der Zweck. Der Zweck ist die Bindung zu Gott —
+ihm näherzukommen. Gott verspricht, denen nahe zu sein, die bereit sind, für ihn
+Dinge aus ihrem Leben zu streichen — Dinge aus dem Komfort.</p>
+<div class="v"><div class="ref">Jakobus 4,8</div>
+<div class="txt">„nahet euch zu Gott, so naht er sich zu euch. Reiniget die Hände,
+ihr Sünder, und macht eure Herzen keusch, ihr Wankelmütigen."</div>
+<div class="mean">(Gott kommt entgegen — aber der erste Schritt ist deiner. Genau das
+ist der Sinn der vierzig Tage.)</div></div>
+
+<div class="v"><div class="ref">Jeremia 29,12–13</div>
+<div class="txt">„Und ihr werdet mich anrufen und hingehen und mich bitten, und ich
+will euch erhören. Ihr werdet mich suchen und finden. Denn so ihr mich von ganzem
+Herzen suchen werdet …"</div>
+<div class="mean">(Die Bedingung ist nicht Perfektion, sondern das ganze Herz. Halbes
+Suchen findet nicht.)</div></div>
+
+<div class="v"><div class="ref">Matthäus 6,33</div>
+<div class="txt">„Trachtet am ersten nach dem Reich Gottes und nach seiner
+Gerechtigkeit, so wird euch solches alles zufallen."</div>
+<div class="mean">(Eine Frage der Reihenfolge, nicht des Verzichts. Erst das, dann
+kommt der Rest nach.)</div></div>
+
+<div class="v"><div class="ref">Matthäus 16,24</div>
+<div class="par">Jesus nennt die Bedingung der Nachfolge: sich selbst verleugnen,
+sein Kreuz aufnehmen, ihm nachfolgen.</div>
+<div class="mean">(Das Opfer ist nicht Nebenwirkung des Glaubens, sondern der
+Eingang. Fasten ist eine kleine Übung darin.)</div></div>
+
+<div class="v"><div class="ref">Römer 12,1</div>
+<div class="par">Paulus ruft dazu auf, den eigenen Leib als lebendiges, heiliges
+Opfer hinzugeben — das sei der vernünftige Gottesdienst.</div>
+<div class="mean">(Der Leib gehört dazu. Deshalb ist leibliches Fasten überhaupt
+eine geistliche Sache und nicht bloss Ernährung.)</div></div>
+<div class="note">Deshalb zählt in diesen 40 Tagen die tägliche Zeit mit Gott mehr als
+jede Regel auf dieser Seite. Ein perfekt gehaltener Speiseplan ohne Gebet hat den
+Zweck verfehlt.</div>
+</div>
+
+<h2>Zwei Richtungen</h2>
+<div class="card">
+<p><b style="color:var(--gold)">Im Gebet sprechen wir zu Gott.</b> Im Wort spricht
+Gott zu uns. Beides täglich — das ist das Gerüst der Fastenzeit.</p>
+<div class="v"><div class="ref">Hebräer 4,12</div>
+<div class="txt">„Denn das Wort Gottes ist lebendig und kräftig und schärfer denn kein
+zweischneidig Schwert …" — es dringt durch bis zwischen Seele und Geist und richtet
+die Gedanken des Herzens.</div>
+<div class="mean">(Lesen ist keine Information. Der Text arbeitet an dir, nicht
+umgekehrt.)</div></div>
+
+<div class="v"><div class="ref">Psalm 119,105</div>
+<div class="txt">„Dein Wort ist meine Fußes Leuchte und ein Licht auf meinem Wege."</div>
+<div class="mean">(Eine Leuchte zeigt den nächsten Schritt, nicht den ganzen Weg. Mehr
+brauchst du am Morgen nicht.)</div></div>
+
+<div class="v"><div class="ref">Psalm 119,11</div>
+<div class="txt">„Ich behalte dein Wort in meinem Herzen, auf daß ich nicht wieder
+dich sündige."</div>
+<div class="mean">(Das verbindet Wort und geistliches Fasten: was im Herzen liegt,
+entscheidet, was herauskommt.)</div></div>
+
+<div class="v"><div class="ref">Matthäus 4,4</div>
+<div class="par">Auf die Versuchung, Brot zu machen, antwortet Jesus mit dem Wort,
+dass der Mensch nicht vom Brot allein lebt, sondern von jedem Wort aus Gottes Mund.</div>
+<div class="mean">(Der Vers steht genau dort, wo Jesus vierzig Tage fastet — und er
+zitiert dabei 5. Mose 8,3. Das ist der Schlüsselvers deiner Fastenzeit.)</div></div>
+
+<div class="v"><div class="ref">2. Timotheus 3,16–17</div>
+<div class="par">Alle Schrift ist von Gott eingegeben und nützlich zur Lehre, zur
+Zurechtweisung und zur Erziehung — damit der Mensch zu jedem guten Werk zugerüstet
+ist.</div>
+<div class="mean">(Deshalb reicht Beten allein nicht. Ohne das Wort fehlt der
+Massstab.)</div></div>
+<p>Gott hat auch andere Wege zu sprechen. Zu Salomo sprach er im Traum und ließ ihn
+bitten, was er wollte — Salomo bat um ein weises Herz.</p>
+<div class="v"><div class="ref">Hiob 33,14–16</div>
+<div class="txt">„Denn in einer Weise redet Gott und wieder in einer anderen, nur
+achtet man's nicht. Im Traum, im Nachtgesicht, wenn der Schlaf auf die Leute fällt
+… da öffnet er das Ohr der Leute …"</div>
+<div class="mean">(Gott redet mehr, als wir mitbekommen. Das Problem liegt beim
+Hören, nicht beim Reden.)</div></div>
+
+<div class="v"><div class="ref">1. Könige 3,5–12</div>
+<div class="par">In Gibeon erscheint Gott dem Salomo nachts im Traum und lässt ihn
+bitten, was er will. Salomo bittet nicht um Reichtum oder Leben, sondern um ein
+hörendes, verständiges Herz — und bekommt es, samt dem Übrigen dazu.</div>
+<div class="mean">(Die Stelle, die du gemeint hast. Sie zeigt auch, worum es zu
+bitten lohnt — vergleiche Matthäus 6,33.)</div></div>
+
+<div class="v"><div class="ref">Joel 3,1</div>
+<div class="par">Gott verheißt, seinen Geist auszugießen — die Alten werden Träume
+haben, die Jungen Gesichte sehen.</div>
+<div class="mean">(In englischen Bibeln als Joel 2,28 gezählt.)</div></div>
+<div class="note">Die Schrift bleibt der Maßstab. Was du im Traum oder im Gedanken
+empfängst, prüfst du am Wort — nicht umgekehrt.</div>
+</div>
+
+<h2>Das Gebet</h2>
+<div class="card">
+<p>Kein Plappern, sondern klare Worte aus dem Herzen. Jesus sagt das ausdrücklich.</p>
+<div class="v"><div class="ref">Matthäus 6,7–8</div>
+<div class="txt">„Und wenn ihr betet, sollt ihr nicht viel plappern wie die Heiden;
+denn sie meinen, sie werden erhört, wenn sie viel Worte machen. Darum sollt ihr euch
+ihnen nicht gleichstellen. Euer Vater weiß, was ihr bedürfet, ehe ihr ihn bittet."</div>
+<div class="mean">(Genau dein Punkt. Weil er schon weiß, was du brauchst, müssen die
+Worte nicht viele sein — nur wahr.)</div></div>
+
+<div class="v"><div class="ref">Matthäus 6,6</div>
+<div class="txt">„Wenn aber du betest, so gehe in dein Kämmerlein und schließ die Tür
+zu und bete zu deinem Vater im Verborgenen; und dein Vater, der in das Verborgene
+sieht, wird dir's vergelten öffentlich."</div>
+<div class="mean">(Tür zu, Handy weg. Das ist die ganze Technik des tiefen Gebets.)</div></div>
+
+<div class="v"><div class="ref">Matthäus 6,16–18</div>
+<div class="txt">„Wenn ihr fastet, sollt ihr nicht sauer sehen wie die Heuchler …
+Wenn du aber fastest, so salbe dein Haupt und wasche dein Angesicht … sondern vor
+deinem Vater, welcher verborgen ist."</div>
+<div class="mean">(Jesus über das Fasten selbst: niemand soll es dir ansehen. Kein
+Wort darüber, auf welcher Stufe du fährst.)</div></div>
+
+<div class="v"><div class="ref">Matthäus 6,9–13</div>
+<div class="par">Das Vaterunser — die Form, die Jesus unmittelbar nach dem Verbot
+des Plapperns selbst gibt.</div>
+<div class="mean">(Kurz, geordnet, ohne ein überflüssiges Wort. Das ist der
+Massstab für Länge.)</div></div>
+
+<div class="v"><div class="ref">1. Thessalonicher 5,16–18</div>
+<div class="par">Seid allezeit fröhlich, betet ohne Aufhören, seid in allem
+dankbar — das ist der Wille Gottes.</div>
+<div class="mean">(Das feste Gebet am Morgen trägt den Tag; der Rest läuft
+nebenher weiter.)</div></div>
+
+<div class="v"><div class="ref">Apostelgeschichte 13,2–3</div>
+<div class="par">In Antiochia dienen sie dem Herrn und fasten; dabei spricht der
+Heilige Geist zu ihnen. Danach fasten und beten sie noch einmal und senden die
+Beiden aus.</div>
+<div class="mean">(Fasten und Gebet gehören zusammen — und in dieser Stelle ist
+Genau das der Rahmen, in dem Gott redet.)</div></div>
+<div class="note">Tiefes Gebet heißt nicht langes Gebet. Es heißt: ungestört, ehrlich,
+in eigenen Worten. Lieber zehn Minuten ohne Handy als eine Stunde halbherzig.</div>
+</div>
+
+<h2>Dienen am Nächsten</h2>
+<div class="card">
+<p>Gebet und Bibellesen sind die eine Hälfte. Die andere ist der Dienst am Nächsten —
+und nach Matthäus 25 dient man damit Jesus direkt. Genau hier trifft sich das
+Evangelium mit Jesaja 58: das Fasten, das Gott erwählt, ist eines, bei dem ein
+anderer satt wird.</p>
+
+<div class="v"><div class="ref">Johannes 14,15</div>
+<div class="txt">„Liebet ihr mich, so haltet ihr meine Gebote."</div>
+<div class="mean">(Liebe zu Jesus zeigt sich im Tun, nicht im Gefühl. Das ist der
+Massstab, an dem du dich prüfen kannst.)</div></div>
+
+<div class="v"><div class="ref">Markus 12,30–31</div>
+<div class="txt">„… du sollst Gott, deinen HERRN, lieben von ganzem Herzen, von ganzer
+Seele, von ganzem Gemüte und von allen deinen Kräften. Und das andere ist ihm gleich:
+Du sollst deinen Nächsten lieben wie dich selbst. Es ist kein anderes Gebot größer
+denn diese."</div>
+<div class="mean">(Die zwei höchsten Gebote hängen zusammen — das eine geht nicht
+ohne das andere.)</div></div>
+
+<div class="v"><div class="ref">Matthäus 25,35–36.40</div>
+<div class="txt">„Denn ich bin hungrig gewesen, und ihr habt mich gespeist … Ich bin
+Gast gewesen, und ihr habt mich beherbergt … Ich bin krank gewesen, und ihr habt mich
+besucht … Wahrlich ich sage euch: Was ihr getan habt einem unter diesen meinen
+geringsten Brüdern, das habt ihr mir getan."</div>
+<div class="mean">(Das ist kein Bild. Der Dienst am Menschen ist Dienst an Jesus
+selbst — und die Liste liest sich fast wie Jesaja 58.)</div></div>
+
+<div class="v"><div class="ref">1. Korinther 16,14</div>
+<div class="txt">„Alle eure Dinge lasst in der Liebe geschehen."</div>
+<div class="mean">(Nicht nur die frommen Dinge. Alle — auch die Arbeit, der
+Haushalt, das Training.)</div></div>
+
+<div class="v"><div class="ref">Lukas 16,10</div>
+<div class="txt">„Wer im geringsten treu ist, der ist auch im Großen treu; und wer im
+Geringsten unrecht ist, der ist auch im Großen unrecht."</div>
+<div class="mean">(Darum zählt das Kleine. Die grossen Gelegenheiten kommen selten,
+die kleinen jeden Tag.)</div></div>
+
+<div class="v"><div class="ref">Johannes 13,14–15</div>
+<div class="par">Jesus wäscht seinen Jüngern die Füsse — die Arbeit eines Sklaven —
+und sagt, er habe ihnen damit ein Beispiel gegeben, das sie einander tun sollen.</div>
+<div class="mean">(Er dient ohne Gegenleistung und ohne Publikum. Das ist das
+Muster, nicht die Ausnahme.)</div></div>
+</div>
+
+<h2>Dienen im Alltag</h2>
+<div class="card">
+<p>Es geht nicht um grosse Missionen, sondern um das, was ohnehin vor dir liegt:</p>
+<ul>
+<li>Im Haushalt etwas tun, ohne dass jemand fragt</li>
+<li>Einem Kollegen etwas abnehmen, das du schneller kannst</li>
+<li>Geduldig bleiben, wo du sonst kurz angebunden wärst</li>
+<li>Zuhören, ohne auf die eigene Antwort zu warten</li>
+<li>Von dem abgeben, was du im Fasten einsparst — Zeit wie Geld</li>
+</ul>
+<p>Der letzte Punkt ist der, der das Fasten trägt. Verzicht macht Zeit, Geld und
+Aufmerksamkeit frei. Wohin die fliessen, entscheidet, ob aus vierzig Tagen ein
+Gottesdienst wird oder nur eine Diät.</p>
+<div class="note">Die Kirche nennt diese drei zusammen: Gebet, Fasten, Almosen. Sie sind
+als Dreiklang gemeint — fällt einer weg, kippen die anderen beiden leicht ins
+Leere. Und wer so dient, sieht Menschen nach einer Weile anders an; die eigene
+Arbeit wird dabei selbst zur Anbetung.</div>
+</div>
+
+<h2>Altes Testament: das rechte Fasten</h2>
+<div class="card">
+<p>Gott sagt im Alten Testament selbst, was er unter Fasten versteht — und spricht
+dabei kaum vom Essen.</p>
+
+<div class="v"><div class="ref">Jesaja 58,6–7</div>
+<div class="txt">„Das ist aber ein Fasten, das ich erwähle: Laß los, welche du mit
+Unrecht gebunden hast … brich dem Hungrigen dein Brot, und die, so im Elend sind,
+führe ins Haus …"</div>
+<div class="mean">(Der wichtigste Fastentext der Bibel. Gott definiert Fasten über
+Gerechtigkeit und Barmherzigkeit, nicht über den Speiseplan. Fasten ohne das ist
+Diät.)</div></div>
+
+<div class="v"><div class="ref">Jesaja 58,9</div>
+<div class="txt">„Dann wirst du rufen, so wird dir der HERR antworten …"</div>
+<div class="mean">(Die Verheißung hängt am Gehorsam, nicht am Hunger. „Dann" —
+nach dem, was in Vers 6 und 7 steht.)</div></div>
+
+<div class="v"><div class="ref">Joel 2,12–13</div>
+<div class="txt">„Bekehrt euch zu mir von ganzem Herzen mit Fasten, mit Weinen, mit
+Klagen! Zerreißet eure Herzen und nicht eure Kleider …"</div>
+<div class="mean">(Fasten gehört zur Umkehr. Und: das Äußere darf nie größer sein
+als das Innere — derselbe Gedanke wie bei Jesus in Matthäus 6,16.)</div></div>
+
+<div class="v"><div class="ref">5. Mose 8,3</div>
+<div class="txt">„Er demütigte dich und ließ dich hungern und speiste dich mit Man,
+das du und deine Väter nie gekannt hattet …" — damit du erkennst, dass der Mensch
+nicht vom Brot allein lebt, sondern von allem, was aus dem Mund des HERRN geht.</div>
+<div class="mean">(Der Hunger war Unterricht, keine Strafe. Diesen Vers zitiert
+Jesus wörtlich, als er selbst vierzig Tage fastet.)</div></div>
+
+<div class="v"><div class="ref">Daniel 10,2–3</div>
+<div class="txt">„Zur selben Zeit war ich, Daniel, traurig drei Wochen lang. Ich aß
+keine leckere Speise, Fleisch und Wein kam nicht in meinen Mund, und salbte mich
+auch nie, bis die drei Wochen um waren."</div>
+<div class="mean">(Praktisch dein Fasten: kein Fleisch, kein Wein, über Wochen. Und
+danach, in Daniel 10,12, kommt die Antwort — weil er sein Herz darauf gerichtet
+hatte.)</div></div>
+
+<div class="v"><div class="ref">Josua 1,8</div>
+<div class="txt">„Und laß dieses Buch des Gesetzes nicht von deinem Munde kommen,
+sondern betrachte es Tag und Nacht …"</div>
+<div class="mean">(Täglich, nicht wochenweise. Genau der Punkt, den du gemacht
+hast.)</div></div>
+
+<div class="v"><div class="ref">2. Chronik 7,14</div>
+<div class="par">Gott verheißt: wenn sein Volk sich demütigt, betet, sein Angesicht
+sucht und von den bösen Wegen umkehrt, dann will er hören, die Sünde vergeben und
+das Land heilen.</div>
+<div class="mean">(Vier Schritte in dieser Reihenfolge: demütigen, beten, suchen,
+umkehren. Eine brauchbare Prüfliste für die vierzig Tage.)</div></div>
+
+<div class="note">Alle Zitate nach der Lutherbibel von 1912 (gemeinfrei), daher die alte
+Schreibweise. Kursive Absätze sind Zusammenfassungen, keine Zitate — die schlägst du
+am besten selbst nach.</div>
+</div>
+
+<h2>Die vier Evangelien in 40 Tagen</h2>
+<div class="card">
+<p>Wer das Evangelium noch nicht kennt, fängt dort an — nicht vorne in der Bibel.
+89 Kapitel, 2 bis 3 am Tag, mit Reserve.</p>
+<table>
+<tr><th>Tage</th><th>Buch</th><th class="n">Kapitel</th></tr>
+<tr><td>1–11</td><td>Matthäus</td><td class="n">28</td></tr>
+<tr><td>12–17</td><td>Markus</td><td class="n">16</td></tr>
+<tr><td>18–26</td><td>Lukas</td><td class="n">24</td></tr>
+<tr><td>27–34</td><td>Johannes</td><td class="n">21</td></tr>
+<tr><td>35–40</td><td>Reserve und Wiederholung</td><td class="n">—</td></tr>
+</table>
+<div class="note">Die sechs Reservetage sind absichtlich drin — ein Tag fällt immer aus.
+Wenn du durch bist: Johannes 13–17, die Worte Jesu an die Seinen vor dem Leiden.
+Das passt in die Woche vor Božić.</div>
+</div>
+
+<h2>Was Fasten ist</h2>
+<div class="card">
+<p>Fasten hat zwei Seiten. Erst zusammen ergeben sie das, was die Kirche Fasten
+nennt — und die wichtigere der beiden ist nicht die mit dem Essen.</p>
+<p><b style="color:var(--gold)">Geistliches Fasten</b> heißt: von sündigen Gedanken,
+Begierden und Taten ablassen, mehr beten, Barmherzigkeit üben, nach den Tugenden
+des Evangeliums leben.</p>
+<p><b style="color:var(--gold)">Leibliches Fasten</b> heißt: auf bestimmte Speisen
+verzichten.</p>
+<p>Der Zweck von beidem ist derselbe — Leib und Seele reinigen, den Willen stärken,
+Gott ehren.</p>
+<div class="note">Die Warnung der Kirche ist deutlich: nur auf Essen zu verzichten
+reicht nicht. Chrysostomos sagt, man solle auch mit den Augen, den Ohren und der
+Zunge fasten — nicht nur mit dem Magen.</div>
+</div>
+
+<h2>Geistlich fasten</h2>
+<div class="card">
+<p>Das geht ab heute, an jedem Tag, ohne Einkauf und ohne Plan. Die Punkte:</p>
+<ul>
+<li>Ablassen von sündigen Gedanken, Begierden und Taten</li>
+<li>Mehr beten als sonst</li>
+<li>Barmherzigkeit üben, Almosen geben</li>
+<li>Nach den Tugenden des Evangeliums leben</li>
+<li>Mit Augen, Ohren und Zunge fasten — was du anschaust, anhörst, sagst</li>
+</ul>
+<div class="note">Gebet und leibliches Fasten zusammen gelten als starker Schutz gegen
+sündige Gedanken. Das Gebet ist dabei der Teil, der trägt.</div>
+</div>
+
+<h2>Und dann mit Nahrung</h2>
+<div class="card">
+<p>Wer geistlich, körperlich und mental soweit ist, legt das leibliche Fasten dazu.
+Die Reihenfolge ist wichtig: erst geistlich, dann leiblich. Nicht umgekehrt.</p>
+<p>Es ist kein Test und kein Wettkampf. Die Kirche selbst kennt Abstufungen — wer
+gesundheitlich schwach ist, darf am Mittwoch und Freitag Öl essen, in der Grossen
+Fastenzeit mit dem Segen des Priesters auch an Wochentagen.</p>
+<div class="note">Wenn du unsicher bist, auf welcher Stufe du anfangen sollst: lieber
+eine Stufe milder und durchhalten, als streng und nach zehn Tagen abbrechen.</div>
+</div>
+
+<h2>Die drei Stufen</h2>
+<div class="card">
+<table>
+<tr><th>Stufe</th><th>Heißt</th></tr>
+<tr><td style="color:var(--water);font-weight:600">Auf Wasser</td>
+    <td>Pflanzlich, kein Öl, kein Wein. Trockenkost. Die strenge Stufe.</td></tr>
+<tr><td style="color:var(--oil);font-weight:600">Auf Öl</td>
+    <td>Pflanzlich, Öl beim Kochen und Wein erlaubt. Die mittlere Stufe.</td></tr>
+<tr><td style="color:var(--fish);font-weight:600">Mit Fisch</td>
+    <td>Dazu Fisch, an bestimmten Tagen und Festtagen. Die leichte Stufe.</td></tr>
+</table>
+<div class="note">Mittwoch und Freitag sind das ganze Jahr Fastentage, auf Wasser —
+ausser ein Fest fällt darauf. Fastenfreie Zeiten: die Woche nach Ostern, die Woche
+nach Pfingsten, von Weihnachten bis Theophanie ausser Krstovdan, und die
+Vorbereitungswochen vor der Grossen Fastenzeit, in denen die Regeln stufenweise
+zunehmen. Vor der Kommunion: ab Mitternacht des Vortags, mit Beichte; länger nur
+nach dem Segen des Priesters.<br><br>Grundlage dieser Seite:
+<a href="https://spcstuttgart.de/de/post-cir/">SPC Stuttgart über das Fasten</a>.</div>
+</div>
+
+<h2>Die 40 Tage</h2>
+<div class="leg">
+  <span><b style="background:var(--water)"></b>Wasser · ohne Öl</span>
+  <span><b style="background:var(--oil)"></b>Öl &amp; Wein</span>
+  <span><b style="background:var(--fish)"></b>Fisch</span>
+  <span><b style="background:var(--gold)"></b>Festtag</span>
+</div>
+<div class="card">
+  <div class="cal" id="cal"></div>
+  <div id="detail" class="mut">Tag antippen für die Regel.</div>
+</div>
+
+<h2>Wochenrhythmus</h2>
+<div class="card">
+<p>Jeder Wochentag hat seine eigene Regel. Die kurzen Namen stehen so im
+Kirchenkalender — gemeint ist damit immer nur, ob Öl und Fisch dazudürfen.</p>
+<table>
+<tr><th>Tag</th><th>Was gegessen wird</th><th class="c">Öl</th><th class="c">Wein</th>
+    <th class="c">Fisch</th></tr>
+<tr><td>Mo · Mi · Fr</td>
+    <td>Nur Pflanzliches<span class="sub">„auf Wasser"</span></td>
+    <td class="c nope">✕</td><td class="c nope">✕</td><td class="c nope">✕</td></tr>
+<tr><td>Di · Do</td>
+    <td>Pflanzliches, in Öl gekocht<span class="sub">„auf Öl"</span></td>
+    <td class="c ok">✓</td><td class="c ok">✓</td><td class="c nope">✕</td></tr>
+<tr><td>Sa · So</td>
+    <td>Pflanzliches und Fisch<span class="sub">„mit Fisch"</span></td>
+    <td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+</table>
+<div class="note">Fleisch, Milchprodukte und Eier sind an allen 40 Tagen ausgenommen —
+darum stehen sie gar nicht erst in der Tabelle. Zwei Ausnahmen am Ende: ab dem
+2. Januar fällt der Fisch auch am Wochenende weg, und am 6. Januar gilt die strengste
+Regel des ganzen Fastens.</div>
+</div>
+
+<h2>Was auf den Teller kommt</h2>
+<div class="card">
+<h3>An jedem Fastentag erlaubt</h3>
+<p>Gemüse, Obst, Kartoffeln, Reis, Teigwaren, Hülsenfrüchte, Getreide, Nüsse,
+Samen, Soja in jeder Form, Oliven, Kräuter, Gewürze, Brot ohne Milch und Ei.</p>
+<h3>Durchgehend weg</h3>
+<p>Fleisch und Wurst, Milch, Käse, Joghurt, Quark, Butter, Eier. Fisch nur an den
+Fischtagen, Öl und Wein nur an den gelösten Tagen.</p>
+<h3>Wo man stolpert</h3>
+<ul>
+<li>Brot und Gebäck mit Butter, Milch oder Milchpulver</li>
+<li>Fertigsaucen, Suppenpulver, Chips mit Käse- oder Rahmaroma</li>
+<li>Schokolade und Kekse — fast alles enthält Molkenpulver</li>
+<li>Pesto mit Parmesan, Margarine mit Buttermilch</li>
+</ul>
+<div class="note">In der ersten Woche lohnt es, die Zutatenliste zu lesen. Danach
+weisst du, welche Produkte gehen, und es geht von allein.</div>
+</div>
+
+<h2>Proteinquellen</h2>
+<div class="card">
+<p>Protein ist der Posten, der beim Fasten am ehesten fehlt — Fleisch, Käse und Eier
+fallen gleichzeitig weg. Werte pro 100 g:</p>
+<table>
+<tr><th>Lebensmittel</th><th class="n">Protein</th><th class="n">Fett</th></tr>
+<tr><td>Sojaprotein-Isolat</td><td class="n">76–90 g</td><td class="n">1 g</td></tr>
+<tr><td>Erbsenprotein-Isolat</td><td class="n">80 g</td><td class="n">5 g</td></tr>
+<tr><td>TVP, trocken</td><td class="n">50 g</td><td class="n">2 g</td></tr>
+<tr><td>Seitan</td><td class="n">25 g</td><td class="n">2 g</td></tr>
+<tr><td>Fisch</td><td class="n">20–24 g</td><td class="n">1–13 g</td></tr>
+<tr><td>Tempeh</td><td class="n">19 g</td><td class="n">9 g</td></tr>
+<tr><td>Tofu</td><td class="n">15 g</td><td class="n">8 g</td></tr>
+<tr><td>Haferflocken</td><td class="n">13 g</td><td class="n">7 g</td></tr>
+<tr><td>Linsen, gekocht</td><td class="n">9 g</td><td class="n">0,5 g</td></tr>
+</table>
+<div class="note">Soja und Erbse haben ein vollständiges Aminosäureprofil. Seitan ist
+lysinarm — gehört in dieselbe Mahlzeit wie Hülsenfrüchte oder Soja. Isolat, TVP,
+Seitan und Linsen sind fettarm und funktionieren auf jeder Stufe; Tofu, Tempeh und
+Nüsse bringen von sich aus Fett mit, was aber kein zugesetztes Öl ist und daher
+auch an strengen Tagen in Ordnung geht.</div>
+</div>
+
+<h2>Einkauf</h2>
+<div class="card" id="shop"></div>
+
+<h2>Mehr als Essen</h2>
+<div class="card">
+<p>Das Fasten betrifft nicht nur den Teller. Die Kirche nennt ausdrücklich auch das
+Verhalten: in dieser Zeit nicht streiten, keine schlechten Gedanken pflegen, keine
+schlechten Taten tun. Ohne diesen Teil, sagen die Väter, wird das leibliche Fasten
+gar nicht erst angenommen.</p>
+
+<h3>Unterhaltung und Musik</h3>
+<p>Die Kanones sehen während der Fastenzeiten Zurückhaltung bei Unterhaltung vor.
+Gemeint ist vor allem alles, was an der Grenze zur Sünde liegt oder leicht dorthin
+führt — und daneben Trägheit, Müssiggang und Trunkenheit. Praktisch raten Priester
+zu weniger Serien, Filmen und Sportkonsum, weniger Partys, und in derselben Logik zu
+weniger weltlicher Musik.</p>
+<div class="note">Ehrlich dazu: ein ausdrückliches kanonisches Verbot weltlicher Musik
+als eigener Punkt gibt es nicht. Es fällt unter die allgemeine Zurückhaltung bei
+Unterhaltung. Wie weit du gehst — reduzieren oder ganz streichen — ist absolut
+freiwillig und dein eigener Entschluss, am besten mit dem Beichtvater besprochen. Der Sinn ist nicht die Stille
+an sich, sondern der frei werdende Raum: was du an Unterhaltung weglässt, gibst du
+an Gebet und Wort weiter.</div>
+
+<h3>Eheliche Gemeinschaft</h3>
+<p>Hier ist die Lage differenzierter, als es oft dargestellt wird, deshalb der genaue
+Stand:</p>
+<ul>
+<li>Empfohlen wird Zurückhaltung von leiblichen Genussformen während der Fastenzeit,
+besonders vor der Kommunion.</li>
+<li>Ein striktes Verbot gibt es in der orthodoxen Lehre nicht. Der eheliche Vollzug
+gilt nicht als Sünde, sondern als heilig.</li>
+<li>Die Grundlage ist 1. Korinther 7,5: Enthaltsamkeit nur im gegenseitigen
+Einvernehmen, für eine bestimmte Zeit, um sich dem Gebet zu widmen. Ist ein Partner
+nicht einverstanden, soll man es nicht erzwingen.</li>
+<li>Serbische Theologen formulieren es so: zurückhalten ja — aber in das Sakrament
+der Ehe hat von aussen niemand hineinzureden. Wer unsicher ist, holt sich den Segen
+des Priesters.</li>
+</ul>
+<div class="note">Ausserhalb der Ehe ist die Frage aus kirchlicher Sicht keine
+Fastenfrage, sondern eine grundsätzliche — daran ändert die Fastenzeit nichts, in
+keine Richtung.</div>
+
+<h3>Und das Božićni post ist der mildere Fasten</h3>
+<p>Das ist wichtig für die Einordnung: von den vier grossen Fastenzeiten gelten der
+Oster- und der Gospojinski post als die strengsten. Der Weihnachts- und der
+Petrovski post sind milder. Der Weihnachtsfasten ist ausdrücklich ein
+<em>freudiger</em> Fasten — Vorfreude auf die Geburt, nicht Trauer. Deshalb wäre es
+ein Missverständnis, ihn strenger zu fahren als die Grosse Fastenzeit.</p>
+<div class="note">Empfohlen sind in diesen 40 Tagen: Verzicht auf tierische Produkte,
+maßvoller Fischkonsum, verstärktes Gebet — und Werke der Barmherzigkeit.</div>
+
+<h3>Freiwillig — und nur so weit du dir zutraust</h3>
+<p>Alles in diesem Abschnitt ist freiwillig. Wer Musik, Serien oder anderes zusätzlich
+weglässt, tut das, um den Fokus noch stärker auf Gott zu halten — nicht, weil eine
+Regel es verlangt. Vor einem solchen Schritt lohnt das Gespräch mit dem Priester,
+der dich und deine Lage kennt.</p>
+<p>Und ein Punkt, den man dabei nicht vergessen darf: <b style="color:var(--gold)">mit
+der Strenge wächst die Versuchung.</b> Das ist die durchgehende Erfahrung der Väter,
+und es steht schon im Evangelium — Jesus wurde versucht <em>nach</em> den vierzig
+Tagen, nicht davor. Wer sich mehr auflädt, als er tragen kann, bricht entweder ab
+oder wird stolz auf das, was er durchhält. Beides ist schlechter als ein milderer
+Fasten, den man ganz durchträgt.</p>
+<div class="note">Die Faustregel der Väter heisst Mass: lieber eine Stufe weniger und
+bis zum 6. Januar durchhalten, als streng anfangen und in der zweiten Woche alles
+hinwerfen. Das Fasten ist kein Wettkampf gegen dich selbst — es soll dich zu Gott
+bringen, nicht an deine Grenze.</div>
+</div>
+
+<h2>Warum 40 Tage</h2>
+<div class="card">
+<p>Die Zahl 40 ist in der Bibel das Mass für eine Zeit der Prüfung, der Vorbereitung
+und des Übergangs. Sie steht nie für sich, sondern führt immer von einem Zustand in
+einen anderen.</p>
+
+<div class="v"><div class="ref">Die Sintflut · 1. Mose 7,12</div>
+<div class="par">Es regnete 40 Tage und 40 Nächte; nach weiteren 40 Tagen öffnete
+Noah das Fenster der Arche.</div>
+<div class="mean">(Übergang von der alten Welt in die neue.)</div></div>
+
+<div class="v"><div class="ref">Mose am Sinai · 2. Mose 24,18 und 34,28</div>
+<div class="par">Mose war 40 Tage und 40 Nächte auf dem Berg, ohne Brot zu essen und
+ohne Wasser zu trinken — und empfing dort die Gebote.</div>
+<div class="mean">(Das erste echte Fasten der Schrift. Fasten und Empfangen des
+Wortes gehören von Anfang an zusammen.)</div></div>
+
+<div class="v"><div class="ref">Israel in der Wüste · 4. Mose 14,33–34</div>
+<div class="par">40 Jahre in der Wüste — ein Jahr für jeden der 40 Tage, die die
+Kundschafter im Land unterwegs waren.</div>
+<div class="mean">(Dieselbe Zahl, gedehnt auf ein Leben. Dort fällt auch das Wort
+aus 5. Mose 8,3, das Jesus später zitiert.)</div></div>
+
+<div class="v"><div class="ref">Elia · 1. Könige 19,8</div>
+<div class="par">Elia ging in der Kraft einer einzigen Speise 40 Tage und 40 Nächte
+bis zum Berg Horeb — und hörte dort Gott im stillen, sanften Sausen.</div>
+<div class="mean">(Vom Zusammenbruch zur Begegnung. Und Gott war nicht im Sturm,
+sondern in der Stille.)</div></div>
+
+<div class="v"><div class="ref">Ninive · Jona 3,4–10</div>
+<div class="par">„Noch 40 Tage, so wird Ninive untergehen." Die Stadt glaubte, rief
+einen Fasten aus — und wurde verschont.</div>
+<div class="mean">(Das einzige Beispiel eines ganzen Volkes, das fällt und durch
+Fasten und Umkehr gerettet wird.)</div></div>
+
+<div class="v"><div class="ref">Jesus in der Wüste · Matthäus 4,1–2</div>
+<div class="par">Nach der Taufe führte der Geist ihn in die Wüste; er fastete 40 Tage
+und 40 Nächte, danach kam die Versuchung.</div>
+<div class="mean">(Das Vorbild, auf das sich jede christliche Fastenzeit beruft.
+Fasten steht am Anfang des Dienstes, nicht am Ende.)</div></div>
+
+<div class="v"><div class="ref">Nach der Auferstehung · Apostelgeschichte 1,3</div>
+<div class="par">40 Tage lang erschien Jesus den Jüngern und sprach vom Reich Gottes,
+bevor er aufgenommen wurde.</div>
+<div class="mean">(Auch das Ende des irdischen Wegs ist mit 40 Tagen eingefasst.)</div></div>
+
+<div class="note">Dass gerade der Weihnachtsfasten 40 Tage hat, ist kein Zufall: das
+Typikon nennt ihn „die Vierzig Tage", genau wie die Grosse Fastenzeit. Ursprünglich
+war er kürzer — bei manchen Christen nur sieben Tage — und wurde erst später auf
+vierzig vereinheitlicht; schon Leo der Grosse schrieb im 5. Jahrhundert über sein
+hohes Alter.</div>
+</div>
+
+<h2>Weihnachts- und Osterfasten</h2>
+<div class="card">
+<p>Beide dauern vierzig Tage, aber sie sind nicht dasselbe — weder von der Herkunft
+noch in der Praxis.</p>
+
+<h3>Geschichtlich</h3>
+<p>Die <b style="color:var(--gold)">Grosse Fastenzeit</b> ist die ältere. Sie wächst
+aus dem Fasten vor Ostern, das es seit der frühen Kirche gibt, und aus der
+Vorbereitung der Täuflinge; im 4. Jahrhundert steht sie als vierzigtägige Zeit fest.
+Sie ist von Anfang an Busszeit.</p>
+<p>Das <b style="color:var(--gold)">Weihnachtsfasten</b> ist deutlich jünger. Nach der
+alten Ordnung dauerte es nur sieben Tage, vom 18. bis 24. Dezember; bei manchen
+Christen etwas länger. Leo der Grosse schreibt im 5. Jahrhundert darüber. Erst
+später wurde es auf vierzig Tage vereinheitlicht — nach dem Vorbild der Grossen
+Fastenzeit, weshalb das Typikon es ebenfalls „die Vierzig Tage" nennt.</p>
+
+<h3>Im Charakter</h3>
+<p>Das ist der eigentliche Unterschied: die Grosse Fastenzeit führt auf das Leiden und
+die Auferstehung zu und ist Busse. Das Weihnachtsfasten führt auf eine Geburt zu und
+gilt als <em>freudiger</em> Fasten — Vorfreude, nicht Trauer. Genau daher kommt seine
+mildere Ordnung.</p>
+
+<h3>In der Praxis</h3>
+<table>
+<tr><th></th><th>Weihnachtsfasten</th><th>Grosse Fastenzeit</th></tr>
+<tr><td>Dauer</td><td>40 Tage</td><td>48 Tage mit Karwoche</td></tr>
+<tr><td>Termin</td><td>28. Nov. – 6. Jan.</td><td>15. März – 1. Mai 2027</td></tr>
+<tr><td>Fisch</td><td>Sa, So und Festtage</td><td>nur Blagovesti und Cveti</td></tr>
+<tr><td>Öl und Wein</td><td>Di, Do, Sa, So</td><td>nur Sa und So</td></tr>
+<tr><td>Strenge</td><td>milder</td><td>die strengste des Jahres</td></tr>
+<tr><td>Charakter</td><td>Vorfreude</td><td>Busse</td></tr>
+<tr><td>Gottesdienst</td><td>normaler Ablauf</td><td>eigene Fastenordnung</td></tr>
+</table>
+<div class="note">Praktisch heißt das: im Weihnachtsfasten hast du vier von sieben Tagen
+mit Öl und zwei mit Fisch. In der Grossen Fastenzeit sind es fünf Tage auf Wasser und
+zwei mit Öl — und Fisch gibt es in sieben Wochen genau zweimal. Wer jetzt im
+Weihnachtsfasten übertreibt, hat im März nichts mehr zuzulegen. Die Reihenfolge der
+Kirche ist bewusst: erst der mildere, dann der strenge.</div>
+</div>
+
+<h2>Fastenjahr 2027</h2>
+<div class="card">
+<table>
+<tr><th>Fastenzeit</th><th>Zeitraum</th><th class="n">Tage</th></tr>
+<tr><td>Veliki post</td><td>15. März – 1. Mai</td><td class="n">48</td></tr>
+<tr><td>Petrovski post</td><td>28. Juni – 11. Juli</td><td class="n">14</td></tr>
+<tr><td>Gospojinski post</td><td>14. – 27. August</td><td class="n">14</td></tr>
+<tr><td>Božićni post</td><td>28. Nov. – 6. Jan. 28</td><td class="n">40</td></tr>
+</table>
+<div class="note">Dazu Mittwoch und Freitag das ganze Jahr. In Summe 179 Fastentage:
+85 auf Wasser, 70 auf Öl, 24 mit Fisch.</div>
+</div>
+
+<h2>Katholisch im Vergleich</h2>
+<div class="card">
+<table>
+<tr><th></th><th>Orthodox</th><th>Katholisch</th></tr>
+<tr><td>Fastentage</td><td>179</td><td>2 + Freitage</td></tr>
+<tr><td>Fleisch</td><td>weg</td><td>Freitags weg</td></tr>
+<tr><td>Milch, Eier</td><td>weg</td><td>erlaubt</td></tr>
+<tr><td>Fisch</td><td>nur bestimmte Tage</td><td>immer erlaubt</td></tr>
+<tr><td>Weihnachtsfasten</td><td>40 Tage</td><td>keines</td></tr>
+</table>
+<div class="note">Eine Wasser-Tag-Mahlzeit erfüllt automatisch jede katholische
+Freitagsregel. Umgekehrt nicht.</div>
+</div>
+
+<footer>Regeln nach SPC-Typikon · Einzelfall beim Priester</footer>
+
+<script>
+const DAYS=[
+ {d:'2026-11-28',s:'fish'},{d:'2026-11-29',s:'fish'},{d:'2026-11-30',s:'water'},
+ {d:'2026-12-01',s:'oil'},{d:'2026-12-02',s:'water'},{d:'2026-12-03',s:'oil'},
+ {d:'2026-12-04',s:'fish',f:'Vavedenje — Fisch, obwohl Freitag'},
+ {d:'2026-12-05',s:'fish'},{d:'2026-12-06',s:'fish'},{d:'2026-12-07',s:'water'},
+ {d:'2026-12-08',s:'oil'},{d:'2026-12-09',s:'water'},{d:'2026-12-10',s:'oil'},
+ {d:'2026-12-11',s:'water'},{d:'2026-12-12',s:'fish'},
+ {d:'2026-12-13',s:'fish',f:'Andrejevdan'},
+ {d:'2026-12-14',s:'water'},{d:'2026-12-15',s:'oil'},{d:'2026-12-16',s:'water'},
+ {d:'2026-12-17',s:'oil',f:'Varvarin'},{d:'2026-12-18',s:'water'},
+ {d:'2026-12-19',s:'fish',f:'Nikoljdan'},{d:'2026-12-20',s:'fish'},
+ {d:'2026-12-21',s:'water'},{d:'2026-12-22',s:'oil'},{d:'2026-12-23',s:'water'},
+ {d:'2026-12-24',s:'oil'},
+ {d:'2026-12-25',s:'water',f:'Hl. Spyridon — Öl und Wein nach Gemeindekalender möglich'},
+ {d:'2026-12-26',s:'fish'},{d:'2026-12-27',s:'fish'},{d:'2026-12-28',s:'water'},
+ {d:'2026-12-29',s:'oil'},{d:'2026-12-30',s:'water'},
+ {d:'2026-12-31',s:'oil',f:'Silvester — das Fasten wird nicht unterbrochen'},
+ {d:'2027-01-01',s:'water'},
+ {d:'2027-01-02',s:'oil',f:'Schlussphase — erstes Wochenende ohne Fisch'},
+ {d:'2027-01-03',s:'oil',f:'Schlussphase — kein Fisch'},
+ {d:'2027-01-04',s:'water'},{d:'2027-01-05',s:'oil',f:'Tucindan'},
+ {d:'2027-01-06',s:'water',f:'Badnji dan — strengster Tag, kein Öl, kein Wein'}
+];
+const STAGE={
+  water:{n:'Wasser',r:'Pflanzliche Kost, gekocht mit Wasser, Brühe oder Tomaten.',
+    p:'Heute wird pflanzlich gegessen — gekocht mit Wasser, Brühe oder Tomaten statt Öl.'},
+  oil:  {n:'Öl',    r:'Pflanzliche Kost, Öl darf in die Pfanne.',
+    p:'Heute wird pflanzlich gegessen, und Öl darf in die Pfanne.'},
+  fish: {n:'Fisch', r:'Pflanzliche Kost plus Fisch.',
+    p:'Heute wird Fisch gegessen.'},
+  free: {n:'Kein Fastentag',r:'Kein Fastentag.',
+    p:'Heute ist kein Fastentag. Es gibt keine Einschränkung.'}
+};
+const ICON={
+  leaf:'<svg viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 19c9 0 16-7 16-15z"/><path d="M5 19c3-6 7-9 11-10"/></svg>',
+  fish:'<svg viewBox="0 0 24 24"><path d="M3 12c4-5 10-5 14 0-4 5-10 5-14 0z"/><path d="M17 12l4-3.5v7L17 12z"/><circle cx="7.5" cy="10.8" r=".9"/></svg>',
+  oil:'<svg viewBox="0 0 24 24"><path d="M12 3c3.2 5 5 7.3 5 10.2a5 5 0 0 1-10 0C7 10.3 8.8 8 12 3z"/></svg>',
+  wine:'<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7.5a3 3 0 0 1-6 0L8 3z"/><path d="M12 13.5V20M9 20h6"/></svg>',
+  meat:'<svg viewBox="0 0 24 24"><path d="M14.5 3.5a5 5 0 0 1 4.6 6.8c-1 2.4-4.1 3-6 4.9s-2.4 4.3-4.6 4.3a4.3 4.3 0 0 1-4.3-4.3c0-2.6 2.6-3.2 4.5-5.1s1.7-6.6 5.8-6.6z"/></svg>',
+  milk:'<svg viewBox="0 0 24 24"><path d="M9.5 3h5v3l2.2 3.3V21h-9.4V9.3L9.5 6V3z"/><path d="M7.3 12.5h9.4"/></svg>',
+  egg:'<svg viewBox="0 0 24 24"><path d="M12 3c3.6 0 6.2 5.3 6.2 9.4A6.2 6.2 0 0 1 5.8 12.4C5.8 8.3 8.4 3 12 3z"/></svg>'
+};
+const LABEL={leaf:'Pflanzlich',fish:'Fisch',oil:'Öl',wine:'Wein',meat:'Fleisch',
+  milk:'Milch & Käse',egg:'Eier'};
+const FOOD={
+  water:{y:['leaf'],            n:['oil','wine','fish','meat','milk','egg']},
+  oil:  {y:['leaf','oil','wine'],n:['fish','meat','milk','egg']},
+  fish: {y:['leaf','fish','oil','wine'],n:['meat','milk','egg']},
+  free: {y:['leaf','fish','oil','wine','meat','milk','egg'],n:[]}
+};
+function chipRow(keys,cls){
+  return keys.map(k=>'<span class="chip '+cls+'">'+ICON[k]+
+    '<span>'+LABEL[k]+'</span></span>').join('');
+}
+function chips(stage){
+  const f=FOOD[stage]||FOOD.free;
+  document.getElementById('cyes').innerHTML=chipRow(f.y,'y');
+  document.getElementById('cno').innerHTML=chipRow(f.n,'n');
+  document.getElementById('lno').classList.toggle('hidden',!f.n.length);
+}
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August',
+  'September','Oktober','November','Dezember'];
+
+function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function parse(s){const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function fmt(s){const x=parse(s);return WD[x.getDay()]+', '+x.getDate()+'. '+MON[x.getMonth()]}
+
+const todayISO=iso(new Date());
+
+/* ---- Heute-Karte ---- */
+(function(){
+  const hit=DAYS.find(x=>x.d===todayISO);
+  const dEl=document.getElementById('tdate'),sEl=document.getElementById('tstage'),
+        rEl=document.getElementById('trule'),mEl=document.getElementById('tmeta');
+  const first=parse(DAYS[0].d),now=parse(todayISO),day=86400000;
+  const col={water:'var(--water)',oil:'var(--gold)',fish:'var(--fish)',
+             free:'var(--muted)'};
+
+  if(hit){
+    const i=DAYS.indexOf(hit);
+    dEl.textContent=fmt(hit.d);
+    sEl.textContent=STAGE[hit.s].n;
+    sEl.style.color=col[hit.s];
+    rEl.textContent=hit.d==='2027-01-06'
+      ? 'Badnji dan, der strengste Tag der Fastenzeit. Am Abend endet das Fasten.'
+      : STAGE[hit.s].p;
+    chips(hit.s);
+    mEl.textContent='Tag '+(i+1)+' von 40 · '+(40-i-1)+' Tage bis Božić'+
+      (hit.f?' · ★ '+hit.f:'');
+  }else{
+    const wd=now.getDay(), fastDay=(wd===3||wd===5);
+    const stage=fastDay?'water':'free';
+    dEl.textContent=fmt(todayISO);
+    sEl.style.color=col[stage];
+    if(now<first){
+      const n=Math.round((first-now)/day);
+      sEl.textContent=fastDay?'Wasser':'Noch '+n+(n===1?' Tag':' Tage');
+      rEl.textContent=(fastDay
+        ? 'Mittwoch und Freitag sind das ganze Jahr Fastentage, auf Wasser. '
+        : '')+'Der Božićni post beginnt am Samstag, 28. November — direkt an einem Fischtag.';
+      mEl.textContent='Noch '+n+' Tage bis zum Fastenbeginn.';
+    }else{
+      sEl.textContent=fastDay?'Wasser':'Kein Fastentag';
+      rEl.textContent=(fastDay
+        ? 'Heute wird pflanzlich gegessen, ohne Öl. Mittwoch und Freitag sind das ganze Jahr Fastentage. '
+        : 'Heute ist kein Fastentag. ')+'Der Božićni post 2026/27 ist vorbei.';
+      mEl.textContent='Nächste grosse Fastenzeit: Veliki post, ab 15. März 2027.';
+    }
+    chips(stage);
+  }
+})();
+
+/* ---- Kalender ---- */
+(function(){
+  const cal=document.getElementById('cal'),det=document.getElementById('detail');
+  ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(w=>{
+    const h=document.createElement('div');h.className='hd';h.textContent=w;cal.appendChild(h);
+  });
+  let lead=(parse(DAYS[0].d).getDay()+6)%7;
+  for(let i=0;i<lead;i++){const p=document.createElement('div');p.className='d pad';cal.appendChild(p)}
+  DAYS.forEach((x,i)=>{
+    const el=document.createElement('div');
+    el.className='d '+x.s+(x.f?' star':'')+(x.d===todayISO?' today':'')+(x.d<todayISO?' past':'');
+    el.innerHTML='<div class="num">'+parse(x.d).getDate()+'</div><div class="dot"></div>';
+    el.onclick=()=>{
+      [...cal.querySelectorAll('.d')].forEach(o=>o.classList.remove('on'));
+      el.classList.add('on');
+      const f=FOOD[x.s];
+      det.innerHTML='<span class="dl">'+fmt(x.d)+' · '+STAGE[x.s].n+'</span><br>'+
+        STAGE[x.s].r+(x.f?'<br><span style="color:var(--gold)">★ '+x.f+'</span>':'')+
+        '<div class="tl yes">Erlaubt</div><div class="chips">'+chipRow(f.y,'y')+
+        '</div>'+(f.n.length?'<div class="tl no">Nicht erlaubt</div><div class="chips">'+
+        chipRow(f.n,'n')+'</div>':'')+
+        '<div class="mut" style="margin-top:14px">Tag '+(i+1)+' von 40</div>';
+      det.classList.remove('mut');
+    };
+    cal.appendChild(el);
+  });
+  const t=cal.querySelector('.d.today');if(t)t.click();
+})();
+
+/* ---- Einkaufsliste ---- */
+(function(){
+  const ITEMS=[
+    ['Soja-Protein-Isolat','4 kg'],['TVP / Sojaschnetzel','3 kg'],
+    ['Vitalweizengluten','2 kg'],['Linsen, rot und braun','4 kg'],
+    ['Kichererbsen, Bohnen','12 Dosen'],['Haferflocken','3 kg'],
+    ['Tofu','8 × 400 g'],['Fisch, tiefgekühlt','12–14 Portionen'],
+    ['Kreatin','500 g'],['Vitamin B12',''],['EAA','500 g'],['Algenöl-Kapseln','']
+  ];
+  const KEY='solgym.fasten.shop';
+  let done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){done={}}
+  const box=document.getElementById('shop');
+  ITEMS.forEach(([name,amt])=>{
+    const row=document.createElement('div');
+    row.className='chk'+(done[name]?' done':'');
+    row.innerHTML='<div class="box"></div><div class="lbl">'+name+'</div>'+
+      (amt?'<div class="amt">'+amt+'</div>':'');
+    row.onclick=()=>{
+      row.classList.toggle('done');
+      done[name]=row.classList.contains('done');
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+    };
+    box.appendChild(row);
+  });
+  const s=document.createElement('div');
+  s.className='sum';
+  s.innerHTML='<span>Gesamt für 40 Tage</span><b>ca. CHF 290</b>';
+  box.appendChild(s);
+  const n=document.createElement('div');
+  n.className='note';
+  n.textContent='Soja-Isolat bei Redcare oder nu3 (18–20/kg), nicht bei Myprotein.';
+  box.appendChild(n);
+})();
+
+/* ---- Reiter und Abschnitte ---- */
+(function(){
+  const TABS=[
+    {id:'heute',label:'Heute',open:true,
+     starts:['Die 40 Tage','Wochenrhythmus']},
+    {id:'geistlich',label:'Geistlich',open:false,
+     starts:['Das Wichtigste','Geistlich fasten','Zwei Richtungen','Das Gebet',
+             'Dienen am Nächsten','Altes Testament','Die vier Evangelien']},
+    {id:'regeln',label:'Regeln',open:false,
+     starts:['Was Fasten ist','Und dann mit Nahrung','Die drei Stufen',
+             'Mehr als Essen','Warum 40 Tage','Weihnachts- und Osterfasten',
+             'Fastenjahr 2027','Katholisch im Vergleich']},
+    {id:'essen',label:'Essen',open:false,
+     starts:['Was auf den Teller','Proteinquellen','Einkauf']}
+  ];
+
+  const kids=[...document.body.children];
+  const footer=document.querySelector('footer');
+  const secs=[];
+  kids.forEach((el,i)=>{
+    if(el.tagName!=='H2') return;
+    const body=[];
+    for(let j=i+1;j<kids.length;j++){
+      if(kids[j].tagName==='H2'||kids[j].tagName==='FOOTER') break;
+      body.push(kids[j]);
+    }
+    el.classList.add('sec');
+    secs.push({h:el,body:body});
+  });
+  if(!secs.length||!footer) return;
+
+  const panels={};
+  TABS.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='panel';
+    panels[t.id]=d;
+  });
+  secs.forEach(s=>{
+    const txt=s.h.textContent.trim();
+    const t=TABS.find(t=>t.starts.some(p=>txt.indexOf(p)===0))||TABS[0];
+    s.tab=t.id;
+    panels[t.id].appendChild(s.h);
+    s.body.forEach(b=>panels[t.id].appendChild(b));
+  });
+
+  function set(s,open){
+    s.h.classList.toggle('open',open);
+    s.body.forEach(b=>b.classList.toggle('hidden',!open));
+  }
+  TABS.forEach(t=>secs.filter(s=>s.tab===t.id).forEach(s=>set(s,t.open)));
+
+  const bar=document.createElement('div');
+  bar.className='tabs';
+  const btn=document.createElement('div');
+  btn.className='allsec';
+  let active=TABS[0].id;
+
+  function sync(){
+    const mine=secs.filter(s=>s.tab===active);
+    btn.textContent=mine.every(s=>s.h.classList.contains('open'))
+      ? 'Alles schliessen' : 'Alles öffnen';
+    btn.classList.toggle('hidden',mine.length<2);
+  }
+  function show(id,setHash){
+    if(!panels[id]) id=TABS[0].id;
+    active=id;
+    TABS.forEach(t=>{
+      panels[t.id].classList.toggle('hidden',t.id!==id);
+      t.btn.classList.toggle('on',t.id===id);
+    });
+    sync();
+    if(setHash&&location.hash.slice(1)!==id) location.hash=id;
+    window.scrollTo(0,0);
+  }
+
+  TABS.forEach(t=>{
+    const b=document.createElement('button');
+    b.textContent=t.label;
+    b.addEventListener('click',()=>show(t.id,true));
+    t.btn=b;
+    bar.appendChild(b);
+  });
+  secs.forEach(s=>s.h.addEventListener('click',()=>{
+    set(s,!s.h.classList.contains('open'));
+    sync();
+  }));
+  btn.addEventListener('click',()=>{
+    const mine=secs.filter(s=>s.tab===active);
+    const allOpen=mine.every(s=>s.h.classList.contains('open'));
+    mine.forEach(s=>set(s,!allOpen));
+    sync();
+  });
+
+  document.body.insertBefore(bar,footer);
+  document.body.insertBefore(btn,footer);
+  TABS.forEach(t=>document.body.insertBefore(panels[t.id],footer));
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+  show(location.hash.slice(1)||TABS[0].id,false);
+})();
+</script>
+</body>
+</html>
