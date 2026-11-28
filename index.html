@@ -689,7 +689,40 @@ function f3(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...(
  return [{id:'f3-1',name:'Tag 1 – Legs & Abs',note:N,exercises:[D('Adduktoren (Maschine)','12-15',1,2,75,'Langsam und kontrolliert, voller Bewegungsumfang. Beine kontrolliert zusammendrücken, kurz halten und langsam weit öffnen bis in die Dehnung. Oberkörper ruhig an der Lehne.'),D('Abduktoren (Maschine)','12-15',1,2,75,'Langsam und kontrolliert, voller Bewegungsumfang. Knie nach aussen drücken, aussen kurz halten, langsam zurück. Leicht nach vorne lehnen trifft den Po noch besser.'),D('Beinpresse','8-12',1,2,120,'Langsam und kontrolliert, voller Bewegungsumfang. Bei Bedarf vorher noch 1–2 leichte Vorbereitungssätze. Füsse schulterbreit, Knie zeigen in Richtung Fussspitzen.'),D('Beinbeuger liegend','10-12',0,2,75,'Langsam und kontrolliert, voller Bewegungsumfang. Unterarme aufs Polster legen, an den Aussenkanten festhalten und den Oberkörper nach oben drücken: so arbeitet der Beinbeuger stärker und du kannst weniger abfälschen. Kein Warm-up nötig, 2 Sätze und dabei alles rausholen.'),D('Beinstrecker','10-15',0,2,75,'Langsam und kontrolliert, voller Bewegungsumfang. Kein Warm-up nötig. 2 Sätze und dabei alles rausholen.'),D('Dragon Flag','4-8',0,2,90,'Körper bleibt gerade wie ein Brett, langsam und kontrolliert absenken.')]},
   {id:'f3-2',name:'Tag 2 – Upper Body',note:N,exercises:[D('Latzug','8-12',1,2,90,'Langsam und kontrolliert, voller Bewegungsumfang. Oben die Arme ganz strecken (Dehnung im Lat), Stange zur oberen Brust ziehen, Brust raus, Schultern unten lassen. Langsam zurück.'),D('Kabelrudern sitzend · mittelbreiter Griff','8-12',1,2,90,'Langsam und kontrolliert, voller Bewegungsumfang. Mittelbreiter Griff. Schulterblätter am Ende zusammenziehen.'),D('Schrägbankdrücken (Kurzhantel)','8-12',1,2,120,'Brust rausdrücken, leichtes Hohlkreuz. Voller Bewegungsumfang: unten ganz in die Dehnung, oben die Hände zusammenführen, aber 2–3 Finger Abstand lassen. Kontrolliert zurück.'),D('Schulterdrücken (Kurzhantel)','8-12',0,2,90,'Langsam und kontrolliert, voller Bewegungsumfang. Kein Warm-up nötig, die Schulter ist von der Brustübung schon warm.'),D('Seitheben am Kabel','12-15',0,2,60,'Leichtes Gewicht, kein Schwung. Arm seitlich bis Schulterhöhe, oben kurz halten, langsam ab. Schulter nicht hochziehen.'),D('Frontheben am Kabel','12-15',0,2,60,'Leichtes Gewicht, kein Schwung. Nur bis etwa Augenhöhe heben.')]},
   {id:'f3-3',name:'Tag 3 – Glutes & Abs',note:N,exercises:[D('Stiff Leg Deadlift (Cable)','10-12',1,2,120,'Langsam und kontrolliert, voller Bewegungsumfang. Rücken immer gerade, Hüfte weit nach hinten. Nur so tief, wie der Rücken gerade bleibt.'),D('Hip Thrust','8-12',1,2,120,'Langsam und kontrolliert, voller Bewegungsumfang. Oben das Gesäss fest anspannen und kurz halten, Kinn leicht zur Brust.'),D('Bulgarian Split Squat','8-12',1,2,120,'Langsam und kontrolliert, voller Bewegungsumfang. Wiederholungen je Bein.'),D('Cable Side Kick','12-15',0,2,60,'Langsam und kontrolliert, voller Bewegungsumfang. Wichtig: Kabel HINTER dem Standbein durchführen. Oberkörper aufrecht. Wiederholungen je Bein.'),D('Cable Glute Kickback','12-15',0,2,60,'Langsam und kontrolliert, voller Bewegungsumfang. Bauch fest, Bewegung aus der Hüfte, kein Hohlkreuz. Oben kurz anspannen. Wiederholungen je Bein.'),D('Ab Wheel','6-10',0,2,75,'Bauch fest, Rücken gerade, nicht durchhängen. Nur so weit ausrollen, wie du den Rücken halten kannst, langsam zurück.')]}]}
-function appTpls(){return [{id:'app-split6',app:true,name:'Dons Training',sub:'6er-Split · Startgewichte nach Level und Körpergewicht',days:SPLIT6.map(r=>({id:'s6-'+r.k,name:r.name,note:PO_TXT,exercises:r.ex.map(e=>({name:e.n,target:e.t,sets:e.p.length,rest:e.r,plan:e.p.map(([kg,reps,rest])=>({kg:kg?String(kg):'',reps:String(reps||''),rest}))}))}))},{id:'app-f3',app:true,name:'3er-Split Bein & Po Fokus',sub:'Po & Beine · Muskelaufbau, Definition · im Wechsel 1 · 2 · 3, möglichst 1 Ruhetag dazwischen',days:f3()}]}
+function fBB(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...(no?{note:no}:{}),plan:[...Array(ws).fill(0).map(()=>({kg:'',reps:'',type:'w',rest:60})),...Array(ns).fill(0).map(()=>({kg:'',reps:'',rest:r}))]});
+ const N='Fokus Brust & Bizeps: Beide kommen alle 2–3 Trainings dran, die anderen Muskeln werden gehalten. Im Kreis 1 → 2 → 3 → 4 → 5, wenn möglich nach 2 Trainings 1 Ruhetag.\n\nProgressive Overload: Jeder Satz einzeln. Schaffst du sauber mehr als die obere Zahl, kommt beim nächsten Mal mehr Gewicht. Saubere Ausführung vor Gewicht, die letzten 1–2 Wdh. sollen schwer sein.\n\nWachstum braucht genug Essen (leichter Überschuss) und genug Eiweiss.';
+ return [{id:'bb-1',name:'Tag 1 – Brust & Bizeps (schwer)',note:N,exercises:[
+  D('Schrägbankdrücken (Kurzhantel)','6-8',1,3,150,'Obere Brust zuerst, wenn du am stärksten bist. Brust raus, unten ganz in die Dehnung, oben 2–3 Finger Abstand.'),
+  D('Bankdrücken (Langhantel)','6-8',1,2,150,'Schulterblätter zusammen und nach unten, Stange kontrolliert zur unteren Brust.'),
+  D('Kabelzug-Fliegende','10-12',0,3,90,'Weiter Bogen, Ellbogen leicht gebeugt. Vorne die Brust fest zusammendrücken, 1 Sek. halten.'),
+  D('Langhantelcurls','6-8',1,3,120,'Ellbogen bleiben am Körper, kein Schwung. Unten ganz strecken.'),
+  D('Scottcurls','8-10',0,2,90,'Langsam runter (3 Sek.), unten nicht ganz ablegen.'),
+  D('Hammercurls','10-12',0,2,75,'Für Brachialis und Unterarm, macht den Oberarm dicker.')]},
+ {id:'bb-2',name:'Tag 2 – Beine',note:N,exercises:[
+  D('Hackenschmidt','6-10',1,3,150,'Tief und kontrolliert. Im anderen Gym: Kniebeuge oder Beinpresse.'),
+  D('Rumänisches Kreuzheben','8-10',1,2,120,'Rücken gerade, Hüfte weit nach hinten, Dehnung im Beinbeuger.'),
+  D('Beinstrecker','10-12',0,2,75),D('Beinbeuger sitzend','10-12',0,2,75),
+  D('Wadenheben stehend','10-12',0,3,60,'Unten 1 Sek. Dehnung halten.')]},
+ {id:'bb-3',name:'Tag 3 – Rücken & Schultern',note:N,exercises:[
+  D('Latzug','8-10',1,3,120,'Arme oben ganz strecken, zur oberen Brust ziehen. Bizeps nicht ausbrennen, er kommt morgen wieder dran.'),
+  D('Kabelrudern sitzend','8-10',0,3,90,'Schulterblätter am Ende zusammenziehen.'),
+  D('Schulterdrücken (Kurzhantel)','8-10',1,2,120),
+  D('Seitheben am Kabel','12-15',0,3,60),
+  D('Reverse Butterfly','12-15',0,2,60),
+  D('Trizepsdrücken am Kabel','10-12',0,2,75,'Hält den Trizeps stark fürs Drücken an den Brusttagen.')]},
+ {id:'bb-4',name:'Tag 4 – Brust & Bizeps (Volumen)',note:N,exercises:[
+  D('Chest Press (Cable)','8-10',1,3,120,'Mittlere Brust. Im anderen Gym: Brustpresse oder Bankdrücken Kurzhantel.'),
+  D('Schrägbankdrücken (Langhantel)','8-10',0,2,120,'Obere Brust, kontrolliert ablassen.'),
+  D('Butterfly (Maschine)','12-15',0,3,75,'Pump: vorne 1 Sek. fest zusammendrücken.'),
+  D('Dips','8-12',0,2,90,'Oberkörper leicht nach vorne für die untere Brust.'),
+  D('Kabelcurls','10-12',0,3,75,'Konstante Spannung, oben fest anspannen.'),
+  D('Kabelcurls einarmig','12-15',0,2,60,'Arm leicht hinter dem Körper, starke Dehnung im Bizeps.')]},
+ {id:'bb-5',name:'Tag 5 – Beine & Bauch',note:N,exercises:[
+  D('Beinpresse','10-12',1,3,120),D('Hip Thrust','8-10',1,2,120),
+  D('Ausfallschritte','10-12',0,2,90,'Wiederholungen je Bein.'),
+  D('Beinbeuger liegend','10-12',0,2,75),
+  D('Hängendes Beinheben','10-15',0,3,60),D('Cable Crunch','12-15',0,2,60)]}]}
+function appTpls(){return [{id:'app-split6',app:true,name:'Dons Training',sub:'6er-Split · Startgewichte nach Level und Körpergewicht',days:SPLIT6.map(r=>({id:'s6-'+r.k,name:r.name,note:PO_TXT,exercises:r.ex.map(e=>({name:e.n,target:e.t,sets:e.p.length,rest:e.r,plan:e.p.map(([kg,reps,rest])=>({kg:kg?String(kg):'',reps:String(reps||''),rest}))}))}))},{id:'app-bb',app:true,name:'Brust & Bizeps Fokus',sub:'5er-Split im Kreis · Brust und Bizeps alle 2–3 Trainings · Muskelaufbau',days:fBB()},{id:'app-f3',app:true,name:'3er-Split Bein & Po Fokus',sub:'Po & Beine · Muskelaufbau, Definition · im Wechsel 1 · 2 · 3, möglichst 1 Ruhetag dazwischen',days:f3()}]}
 function allTpls(){return appTpls().concat(S.tpls||[])}
 function tplById(id){return allTpls().find(t=>t.id===id)}
 function planTxt(e){const p=(e.plan||[]).slice(0,e.sets||99).filter(x=>x&&(x.kg||x.reps));if(!p.length)return '';return p.map(x=>(x.kg?fmt(num(x.kg))+' kg':'')+(x.reps?(x.kg?' × ':'')+x.reps:'')).join(' · ')}
@@ -893,7 +926,7 @@ function ringBell(at){const c=audioCtx,T=c.currentTime+at,out=c.createDynamicsCo
  [[1,1],[2.76,.55],[5.4,.32],[8.93,.18],[13.3,.08]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880*r;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(1.1*a,T+.003);g.gain.exponentialRampToValueAtTime(.0001,T+.75/Math.sqrt(r));o.connect(g);g.connect(out);o.start(T);o.stop(T+.8)})}
 function boxBell(at){[0,.17,.34].forEach(d=>ringBell(at+d))}
 function beep(){if(document.hidden)return;try{if(rawEl&&!customBuf){playRaw();return}if(!audioCtx)return;if(audioCtx.state!=='running'){const t0=Date.now();audioCtx.resume().then(()=>{if(audioCtx.state==='running'&&Date.now()-t0<1500&&!document.hidden)beepNow()}).catch(()=>{});return}beepNow()}catch(e){}}
-const APPV='28.11. 15:19'
+const APPV='28.11. 21:27'
 let _updChk=0;async function checkUpdate(){if(location.hostname!=='donpntlc.github.io'||Date.now()-_updChk<60000)return;_updChk=Date.now();try{const t=await (await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;
  if(!S.active){toast('Neue Version wird geladen …');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),900)}else toast('Neue Version da. Nach dem Training App neu öffnen.')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,4000);

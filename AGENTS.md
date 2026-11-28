@@ -145,6 +145,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 ### Erledigt 28.11. (APPV „28.11. 15:19")
 - **Modus „Anderes Gym“** (`S.active.away`, am Training gespeichert als `away`): Start über Routine antippen → „Im anderen Gym starten“ (`rv-start` mit `data-away`) oder im laufenden Training Chip „Anderes Gym?“ unter dem Namen (`away-toggle`). Pro Übung Kasten `.awaybox` (`awayBox`): „Ziel: Unterkategorie · Hauptmuskeln“ der Original-Übung, bis 4 Tausch-Chips (`awayAlts`: gleiche Gruppe zuerst, nur gleiche Rubrik) + „Mehr …“ (Ersetzen-Picker, sucht ab Original). Tausch = `replaceEx(i,name)` (auch vom Picker genutzt): neue Übung bekommt `orig`, behält Ziel-Wdh. der Routine, Gewichte aus eigenem Verlauf (`applyGoalsEx`, leere Sätze vom Satz davor), „↺ zurück“ zur Original-Übung. Beim „Routine überarbeiten“ bleiben getauschte Übungen in der Routine wie vorher (`orig` → altes Routinen-Element), getauschte Übungen bekommen ihren eigenen Verlauf.
 
+- **28.11. 21:27 SOL-Vorlage „Brust & Bizeps Fokus“** (`fBB()`, id `app-bb`): 5er-Split im Kreis – 1 Brust & Bizeps schwer (Schrägbank KH, Bankdrücken LH, Kabelzug-Fliegende, Langhantelcurls, Scottcurls, Hammercurls), 2 Beine, 3 Rücken & Schultern (+Trizeps), 4 Brust & Bizeps Volumen (Chest Press Cable, Schrägbank LH, Butterfly, Dips, Kabelcurls, Kabelcurls einarmig), 5 Beine & Bauch. Brust/Bizeps je ~9–10 bzw. 7–8 Sätze pro Einheit, alle 2–3 Trainings.
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
