@@ -728,7 +728,7 @@ function fBB(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...
   D('Reverse Fly (Cable)','10-12',0,2,60,'Hintere Schulter.'),
   D('Triceps Pushdown (Cable - Straight Bar)','10-12',0,3,75),
   D('Triceps Extension (Cable)','10-12',0,3,75,'Über Kopf, langer Trizepskopf.'),
-  D('Decline Crunch','6-8',0,2,60),D('Ab Wheel','10-15',0,2,60),D('Cable Crunch Sideways','25-30',0,2,45)]}]}
+  D('Cable Crunch Sideways','25-30',0,2,45),D('Ab Wheel','10-15',0,2,60)]}]}
 function appTpls(){return [{id:'app-split6',app:true,name:'Dons Training',sub:'6er-Split · Startgewichte nach Level und Körpergewicht',days:SPLIT6.map(r=>({id:'s6-'+r.k,name:r.name,note:PO_TXT,exercises:r.ex.map(e=>({name:e.n,target:e.t,sets:e.p.length,rest:e.r,plan:e.p.map(([kg,reps,rest])=>({kg:kg?String(kg):'',reps:String(reps||''),rest}))}))}))},{id:'app-bb',app:true,name:'Brust & Bizeps Fokus',sub:'5 Tage im Kreis · Brust & Bizeps 2× pro Woche · aufbauend auf Dons Training',days:fBB().map(d=>({...d,exercises:[...d.exercises,d.id==='bb-3'?{name:'Laufband',target:'20-40',sets:1,rest:60,note:'Gemütlich gehen und Schritte sammeln, lockere Erholung nach dem Beintag. Minuten eintragen.',plan:[{kg:'',reps:'',rest:60}]}:{name:'Stairmaster',target:'15-60',sets:1,rest:60,note:'Zum Schluss. Minuten eintragen, Pulszone wählen.',plan:[{kg:'',reps:'',rest:60}]}]}))},{id:'app-f3',app:true,name:'3er-Split Bein & Po Fokus',sub:'Po & Beine · Muskelaufbau, Definition · im Wechsel 1 · 2 · 3, möglichst 1 Ruhetag dazwischen',days:f3()}]}
 function allTpls(){return appTpls().concat(S.tpls||[])}
 function tplById(id){return allTpls().find(t=>t.id===id)}
@@ -933,7 +933,7 @@ function ringBell(at){const c=audioCtx,T=c.currentTime+at,out=c.createDynamicsCo
  [[1,1],[2.76,.55],[5.4,.32],[8.93,.18],[13.3,.08]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880*r;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(1.1*a,T+.003);g.gain.exponentialRampToValueAtTime(.0001,T+.75/Math.sqrt(r));o.connect(g);g.connect(out);o.start(T);o.stop(T+.8)})}
 function boxBell(at){[0,.17,.34].forEach(d=>ringBell(at+d))}
 function beep(){if(document.hidden)return;try{if(rawEl&&!customBuf){playRaw();return}if(!audioCtx)return;if(audioCtx.state!=='running'){const t0=Date.now();audioCtx.resume().then(()=>{if(audioCtx.state==='running'&&Date.now()-t0<1500&&!document.hidden)beepNow()}).catch(()=>{});return}beepNow()}catch(e){}}
-const APPV='30.11. 06:55'
+const APPV='30.11. 07:00'
 let _updChk=0;async function checkUpdate(){if(location.hostname!=='donpntlc.github.io'||Date.now()-_updChk<60000)return;_updChk=Date.now();try{const t=await (await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;
  if(!S.active){toast('Neue Version wird geladen …');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),900)}else toast('Neue Version da. Nach dem Training App neu öffnen.')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,4000);
