@@ -707,13 +707,13 @@ function fBB(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...
   D('Cable Pulldown','10-12',0,2,75),
   D('Hyperextensions','10-12',0,2,75,'Unterer Rücken, oben nicht überstrecken.')]},
  {id:'bb-3',name:'Tag 3 – Beine komplett',note:N,exercises:[
-  D('Deficit Deadlift (Trap Bar)','6-8',1,3,180,'Hüfte, Gesäss, Rücken.'),
+  D('Hyperextensions · Aufwärmen','15-20',2,0,60,'Unteren Rücken warm machen, bevor es schwer wird (Hexenschuss vorbeugen). Leicht, langsam, ohne Zusatzgewicht, oben nicht überstrecken.'),
+  D('Deficit Deadlift (Trap Bar)','6-8',1,3,180,'Hüfte, Gesäss, Rücken. Erst wenn der untere Rücken warm ist.'),
   D('Leg Press','6-8',1,3,150,'Quadrizeps.'),
   D('Leg Extension (Machine)','10-12',0,3,75,'Quadrizeps isoliert, oben 1 Sek. halten.'),
   D('Lying Leg Curl (Machine)','8-10',0,3,75,'Beinbeuger.'),
   D('Hip Adductor (Machine)','10-12',0,2,60),
-  D('Hip Abductor (Machine)','12-15',0,2,60),
-  D('Wadenheben stehend','10-12',0,3,60,'Unten 1 Sek. Dehnung.')]},
+  D('Hip Abductor (Machine)','12-15',0,2,60)]},
  {id:'bb-4',name:'Tag 4 – Brust & Bizeps (Volumen)',note:N,exercises:[
   D('Schrägbankdrücken (Kurzhantel)','8-10',1,3,120,'Obere Brust. Brust raus, oben 2–3 Finger Abstand.'),
   D('Chest Press Cable 2. (to the ground)','8-10',0,3,90,'Untere Brust.'),
@@ -933,7 +933,7 @@ function ringBell(at){const c=audioCtx,T=c.currentTime+at,out=c.createDynamicsCo
  [[1,1],[2.76,.55],[5.4,.32],[8.93,.18],[13.3,.08]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880*r;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(1.1*a,T+.003);g.gain.exponentialRampToValueAtTime(.0001,T+.75/Math.sqrt(r));o.connect(g);g.connect(out);o.start(T);o.stop(T+.8)})}
 function boxBell(at){[0,.17,.34].forEach(d=>ringBell(at+d))}
 function beep(){if(document.hidden)return;try{if(rawEl&&!customBuf){playRaw();return}if(!audioCtx)return;if(audioCtx.state!=='running'){const t0=Date.now();audioCtx.resume().then(()=>{if(audioCtx.state==='running'&&Date.now()-t0<1500&&!document.hidden)beepNow()}).catch(()=>{});return}beepNow()}catch(e){}}
-const APPV='30.11. 06:37'
+const APPV='30.11. 06:39'
 let _updChk=0;async function checkUpdate(){if(location.hostname!=='donpntlc.github.io'||Date.now()-_updChk<60000)return;_updChk=Date.now();try{const t=await (await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;
  if(!S.active){toast('Neue Version wird geladen …');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),900)}else toast('Neue Version da. Nach dem Training App neu öffnen.')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,4000);
