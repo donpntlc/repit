@@ -724,8 +724,8 @@ function fBB(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...
  {id:'bb-5',name:'Tag 5 – Schultern, Trizeps & Bauch',note:N,exercises:[
   D('shoulder warm up cable','10-12',2,0,45),
   D('Shoulder Press Dumbbell','6-8',1,3,150,'Vordere Schulter.'),
-  D('Seitheben am Kabel','10-12',0,3,60,'Seitliche Schulter. Konstante Spannung, kontrolliert ablassen.'),
-  D('Front Raise (Dumbbell)','10-12',0,3,60,'Vordere Schulter. Bis Schulterhöhe, kein Schwung, kontrolliert ablassen.'),
+  D('Seitheben am Kabel','10-12',0,2,60,'Seitliche Schulter. Konstante Spannung, kontrolliert ablassen.'),
+  D('Front Raise (Dumbbell)','10-12',0,2,60,'Vordere Schulter. Bis Schulterhöhe, kein Schwung, kontrolliert ablassen.'),
   D('Reverse Fly (Cable)','10-12',0,2,60,'Hintere Schulter.'),
   D('Triceps Pushdown (Cable - Straight Bar)','10-12',0,3,75),
   D('Triceps Extension (Cable)','10-12',0,3,75,'Über Kopf, langer Trizepskopf.'),
@@ -934,7 +934,7 @@ function ringBell(at){const c=audioCtx,T=c.currentTime+at,out=c.createDynamicsCo
  [[1,1],[2.76,.55],[5.4,.32],[8.93,.18],[13.3,.08]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880*r;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(1.1*a,T+.003);g.gain.exponentialRampToValueAtTime(.0001,T+.75/Math.sqrt(r));o.connect(g);g.connect(out);o.start(T);o.stop(T+.8)})}
 function boxBell(at){[0,.17,.34].forEach(d=>ringBell(at+d))}
 function beep(){if(document.hidden)return;try{if(rawEl&&!customBuf){playRaw();return}if(!audioCtx)return;if(audioCtx.state!=='running'){const t0=Date.now();audioCtx.resume().then(()=>{if(audioCtx.state==='running'&&Date.now()-t0<1500&&!document.hidden)beepNow()}).catch(()=>{});return}beepNow()}catch(e){}}
-const APPV='30.11. 07:11'
+const APPV='30.11. 07:12'
 let _updChk=0;async function checkUpdate(){if(location.hostname!=='donpntlc.github.io'||Date.now()-_updChk<60000)return;_updChk=Date.now();try{const t=await (await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;
  if(!S.active){toast('Neue Version wird geladen …');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),900)}else toast('Neue Version da. Nach dem Training App neu öffnen.')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,4000);
