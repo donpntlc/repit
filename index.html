@@ -719,7 +719,7 @@ function fBB(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...
   D('Chest Press Cable 2. (to the ground)','8-10',0,3,90,'Untere Brust.'),
   D('Chest Fly','12-15',0,3,75,'Pump: vorne 1 Sek. zusammendrücken.'),
   D('Push Up','max',0,2,60,'Bis kurz vor Versagen.'),
-  D('Kabelcurls einarmig','10-12',0,3,75,'Dehnung: Arm leicht hinter dem Körper, Kabel von hinten unten. Unten ganz strecken, kontrolliert.'),
+  D('Kabelcurls einarmig','10-12',0,3,75,'single arm, 7 ➡️ 6 ➡️ 5, repetitions alternating one side and then the other arm\n\nup to:\n\n1. 13-18 repetitions (7,6,5)\n2: 16-21 (8,7,6)\n3. 19-24 (9,8,7)'),
   D('Hammercurls','10-12',0,3,75,'Brachialis und Unterarm, macht den Oberarm dicker.')]},
  {id:'bb-5',name:'Tag 5 – Schultern, Trizeps & Bauch',note:N,exercises:[
   D('shoulder warm up cable','10-12',2,0,45),
@@ -933,7 +933,7 @@ function ringBell(at){const c=audioCtx,T=c.currentTime+at,out=c.createDynamicsCo
  [[1,1],[2.76,.55],[5.4,.32],[8.93,.18],[13.3,.08]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880*r;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(1.1*a,T+.003);g.gain.exponentialRampToValueAtTime(.0001,T+.75/Math.sqrt(r));o.connect(g);g.connect(out);o.start(T);o.stop(T+.8)})}
 function boxBell(at){[0,.17,.34].forEach(d=>ringBell(at+d))}
 function beep(){if(document.hidden)return;try{if(rawEl&&!customBuf){playRaw();return}if(!audioCtx)return;if(audioCtx.state!=='running'){const t0=Date.now();audioCtx.resume().then(()=>{if(audioCtx.state==='running'&&Date.now()-t0<1500&&!document.hidden)beepNow()}).catch(()=>{});return}beepNow()}catch(e){}}
-const APPV='30.11. 06:50'
+const APPV='30.11. 06:53'
 let _updChk=0;async function checkUpdate(){if(location.hostname!=='donpntlc.github.io'||Date.now()-_updChk<60000)return;_updChk=Date.now();try{const t=await (await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;
  if(!S.active){toast('Neue Version wird geladen …');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),900)}else toast('Neue Version da. Nach dem Training App neu öffnen.')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,4000);
