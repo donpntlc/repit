@@ -149,6 +149,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **01.12. 15:12 SOL-Vorlage „Ganzkörper (1er-Split)“** (`fGK()`, id `app-gk`): 1 Tag, 2–3×/Woche, für Wiedereinstieg nach Pause (Dean nach 2 Wochen Pause) und Anfänger 1–2 Monate. Hyperextensions · Aufwärmen, Beinpresse, Schrägbankdrücken KH, Brustpresse Maschine, Klimmzüge (oder Maschine mit Unterstützung, kein Latzug wegen Dean), Kabelrudern sitzend, Kurzhantelcurls, Trizepsdrücken am Kabel, Stairmaster optional.
 
+- **11.12. 13:36 SOL-Vorlage „3er-Split (mit Kampfsport)“** (`fS3()`, id `app-s3`): Dean will nach der Diät mit Kampfsport anfangen und auf 3 Gym-Tage runter. Push (Brust, Schultern, Trizeps + Holzhacker) · Pull (Klimmzüge +kg, Reverse Fly früh, Lat Pull Front, Rows, Hyperextensions, Twisted Curls, Bicep Curl Machine, Ab Wheel) · Beine & Bauch (Hyperextensions Aufwärmen zuerst, Deficit DL, Leg Press, Extension, Leg Curl, Ad-/Abduktor, Hängendes Beinheben). Je 8–9 Übungen, Cardio optional (an Kampfsport-Tagen weglassen).
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
