@@ -151,6 +151,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **11.12. 13:36 SOL-Vorlage „3er-Split (mit Kampfsport)“** (`fS3()`, id `app-s3`): Dean will nach der Diät mit Kampfsport anfangen und auf 3 Gym-Tage runter. Push (Brust, Schultern, Trizeps + Holzhacker) · Pull (Klimmzüge +kg, Reverse Fly früh, Lat Pull Front, Rows, Hyperextensions, Twisted Curls, Bicep Curl Machine, Ab Wheel) · Beine & Bauch (Hyperextensions Aufwärmen zuerst, Deficit DL, Leg Press, Extension, Leg Curl, Ad-/Abduktor, Hängendes Beinheben). Je 8–9 Übungen, Cardio optional (an Kampfsport-Tagen weglassen).
 
+- **16.12. 14:35 Leeres Training füllen:** Im leeren Training Karte „Mit Routine / Vorlage füllen“, sonst Knopf „+ Tag aus Routine / Vorlage dazu“ unter „+ Übung hinzufügen“ (`fill-open`). Sheet `fill` (`sFill`): Meine Routinen, Vorlagen aufklappbar (`fill-tpl`) mit allen Tagen, Für Kunden. Tipp = `fillFrom(day,rid)`: hängt Übungen mit `planSets` + `applyGoalsEx` an; beim ersten Füllen übernimmt das Training Name/Notiz (und `routineId` bei eigener Routine). Routine/Vorlage bleibt unverändert.
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.

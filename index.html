@@ -442,7 +442,8 @@ function vActive(){
   <div class="exsep"><span>Übungen</span></div>
   <div class="stack">${a.exercises.map((e,i)=>exCard(e,i,i===curIdx())).join('')}</div>
   <div class="stack" style="margin-top:14px">
-    <button class="btn ghost full" data-act="add-ex">+ Übung hinzufügen</button>
+    ${a.exercises.length||a.emom?'':'<div class="card" style="border-color:var(--gold)"><div style="font-weight:800">Leeres Training</div><div class="muted mini" style="margin:4px 0 10px">Füll es mit einem Tag aus deinen Routinen oder einer Vorlage, oder füg einzelne Übungen hinzu.</div><button class="btn gold full" data-act="fill-open">Mit Routine / Vorlage füllen</button></div>'}
+    <button class="btn ghost full" data-act="add-ex">+ Übung hinzufügen</button>${a.exercises.length&&!a.emom?'<button class="btn ghost full" data-act="fill-open">+ Tag aus Routine / Vorlage dazu</button>':''}
     ${a.exercises.length>1?'<button class="btn ghost full" data-act="order">Übungsreihenfolge bearbeiten</button>':''}
     <button class="btn gold full" data-act="finish">${a.editOf?'Änderungen speichern':'Training beenden'}</button>
     <button class="btn danger full" data-act="cancel">${a.editOf?'Bearbeitung abbrechen':'Training verwerfen'}</button>
@@ -625,7 +626,7 @@ function renderSheet(){
   const sh=$('#sheet'),bd=$('#backdrop');
   if(!S.sheet){sh.hidden=true;bd.hidden=true;sh.innerHTML='';return}
   sh.hidden=false;bd.hidden=false;
-  const f=({picker:sPicker,emom:sEmom,menu:sMenu,routine:sRoutine,hist:sHist,ex:sEx,confirm:sConfirm,summary:sSummary,foodperf:sFoodPerf,guide:sGuide,checkin:sCheckin,rest:sRestDefault,data:sData,setrest:sSetRest,rpe:sRpe,order:sOrder,rorder:sROrder,tpl:sTpl,client:sClient,week:sWeek,day:sDay,intro:sIntro,share:sShare,planin:sPlanIn,pay:sPay,rday:sRDay,gender:sGender,gear:sGear,rview:sRView,rx:sRx,tlist:sTList,tview:sTView,report:sReport})[S.sheet.type];
+  const f=({picker:sPicker,emom:sEmom,menu:sMenu,routine:sRoutine,hist:sHist,ex:sEx,confirm:sConfirm,summary:sSummary,fill:sFill,foodperf:sFoodPerf,guide:sGuide,checkin:sCheckin,rest:sRestDefault,data:sData,setrest:sSetRest,rpe:sRpe,order:sOrder,rorder:sROrder,tpl:sTpl,client:sClient,week:sWeek,day:sDay,intro:sIntro,share:sShare,planin:sPlanIn,pay:sPay,rday:sRDay,gender:sGender,gear:sGear,rview:sRView,rx:sRx,tlist:sTList,tview:sTView,report:sReport})[S.sheet.type];
   sh.innerHTML=`<div class="in"><div class="grab"></div>${f(S.sheet)}</div>`;growAll(sh);_afterRender();
 }
 function sPicker(){
@@ -778,6 +779,14 @@ function fS3(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...
   D('Hängendes Beinheben','10-15',0,2,60,'Unterer Bauch, ohne Schwung.'),C(1)]}]}
 function appTpls(){return [{id:'app-split6',app:true,name:'Dons Training',sub:'6er-Split · Startgewichte nach Level und Körpergewicht',days:SPLIT6.map(r=>({id:'s6-'+r.k,name:r.name,note:PO_TXT,exercises:r.ex.map(e=>({name:e.n,target:e.t,sets:e.p.length,rest:e.r,plan:e.p.map(([kg,reps,rest])=>({kg:kg?String(kg):'',reps:String(reps||''),rest}))}))}))},{id:'app-bb',app:true,name:'Brust & Bizeps Fokus',sub:'5 Tage im Kreis · Brust & Bizeps 2× pro Woche · aufbauend auf Dons Training',days:fBB().map(d=>({...d,exercises:[...d.exercises,d.id==='bb-3'?{name:'Laufband',target:'20-40',sets:1,rest:60,note:'Gemütlich gehen und Schritte sammeln, lockere Erholung nach dem Beintag. Minuten eintragen.',plan:[{kg:'',reps:'',rest:60}]}:{name:'Stairmaster',target:'15-60',sets:1,rest:60,note:'Zum Schluss. Minuten eintragen, Pulszone wählen.',plan:[{kg:'',reps:'',rest:60}]}]}))},{id:'app-s3',app:true,name:'3er-Split (mit Kampfsport)',sub:'Push · Pull · Beine im Kreis · jeder Muskel 1× pro Woche komplett',days:fS3()},{id:'app-gk',app:true,name:'Ganzkörper (1er-Split)',sub:'Ein Training, 2–3× pro Woche · Wiedereinstieg nach Pause oder für Anfänger (1–2 Monate)',days:fGK()},{id:'app-f3',app:true,name:'3er-Split Bein & Po Fokus',sub:'Po & Beine · Muskelaufbau, Definition · im Wechsel 1 · 2 · 3, möglichst 1 Ruhetag dazwischen',days:f3()}]}
 function allTpls(){return appTpls().concat(S.tpls||[])}
+function sFill(){const sh=S.sheet;const mine=S.routines.filter(r=>!r.folder),coach=S.routines.filter(r=>r.folder==='coach');
+ const rrow=r=>`<button class="li" data-act="fill-r" data-v="${r.id}"><span style="flex:1;min-width:0;text-align:left"><span class="name">${esc(r.name)}</span><span class="muted mini" style="display:block">${r.exercises.length} Übungen${r.client?' · '+esc(r.client):''}</span></span><span class="gold-t" style="color:var(--gold)">+</span></button>`;
+ return `<div class="spread"><h2>Training füllen</h2><button class="btn text" data-act="close">Schliessen</button></div><div class="muted mini" style="margin-bottom:10px">Tipp auf einen Tag: seine Übungen kommen in dein Training, mit deinen letzten Werten. Dein Plan wird nicht verändert.</div>
+ ${mine.length?`<div class="eyebrow" style="margin:8px 0 4px">Meine Routinen</div><div class="list">${mine.map(rrow).join('')}</div>`:''}
+ <div class="eyebrow" style="margin:16px 0 4px">Vorlagen</div><div class="list">${allTpls().map(tp=>{const op=sh.tid===tp.id;return `<button class="li" data-act="fill-tpl" data-v="${tp.id}"><span style="flex:1;min-width:0;text-align:left"><span class="name">${esc(tp.name)}</span><span class="muted mini" style="display:block">${(tp.days||[]).length} Tage</span></span><span style="color:var(--muted)">${op?'▴':'▾'}</span></button>${op?(tp.days||[]).map((d,k)=>`<button class="li" data-act="fill-t" data-v="${tp.id}" data-i="${k}" style="padding-left:16px"><span style="flex:1;min-width:0;text-align:left"><span class="name" style="font-size:15px">${esc(d.name)}</span><span class="muted mini" style="display:block">${d.exercises.length} Übungen</span></span><span style="color:var(--gold)">+</span></button>`).join(''):''}`}).join('')}</div>
+ ${coach.length?`<div class="eyebrow" style="margin:16px 0 4px">Für Kunden</div><div class="list">${coach.map(rrow).join('')}</div>`:''}`}
+function fillFrom(day,rid){if(!S.active||!day)return;const was=S.active.exercises.length;const exs=day.exercises.map(e=>{const ln=lastNotes(e.name);return {name:e.name,rest:e.rest||S.restDefault,sets:planSets(e),note:e.note||ln.note,next:ln.next,nextDate:ln.nextDate,uni:!!e.uni,uniRest:e.uniRest,uniStart:e.uniStart,ss:e.ss,zone:e.zone||null,target:e.target||ln.target||TARGETS[e.name]||''}});
+ exs.forEach(applyGoalsEx);S.active.exercises.push(...exs);if(!was){S.active.name=day.name;if(rid&&!S.active.routineId)S.active.routineId=rid;if(day.note&&!S.active.note)S.active.note=day.note}saveActive();closeSheet();renderMain();toast(exs.length+' Übungen aus „'+day.name+'“ eingefügt')}
 function tplById(id){return allTpls().find(t=>t.id===id)}
 function planTxt(e){const p=(e.plan||[]).slice(0,e.sets||99).filter(x=>x&&(x.kg||x.reps));if(!p.length)return '';return p.map(x=>(x.kg?fmt(num(x.kg))+' kg':'')+(x.reps?(x.kg?' × ':'')+x.reps:'')).join(' · ')}
 function exRows(list){return list.map(e=>`<div class="li rvli" data-act="ex-open" data-v="${esc(e.name)}">${imgTag(e.name,'lithumb')}<span style="flex:1;min-width:0;text-align:left"><span class="name">${(()=>{const w=(e.plan||[]).slice(0,e.sets||0).filter(x=>x&&x.type==='w').length;return w?w+' Warm-up + '+((e.sets||0)-w):(e.sets||0)})()} × ${exTitle(e.name)}</span><span class="muted mini" style="display:block">${[e.target?'Ziel x'+esc(String(e.target).replace(/^x/i,'')):'',planTxt(e)].filter(Boolean).join(' · ')||catOf(baseName(e.name))}</span>${e.note?`<span class="mini" style="display:block;color:var(--gold)">${esc(e.note)}</span>`:''}</span></div>`).join('')||'<div class="muted mini" style="padding:12px 0">Noch keine Übungen.</div>'}
@@ -980,7 +989,7 @@ function ringBell(at){const c=audioCtx,T=c.currentTime+at,out=c.createDynamicsCo
  [[1,1],[2.76,.55],[5.4,.32],[8.93,.18],[13.3,.08]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880*r;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(1.1*a,T+.003);g.gain.exponentialRampToValueAtTime(.0001,T+.75/Math.sqrt(r));o.connect(g);g.connect(out);o.start(T);o.stop(T+.8)})}
 function boxBell(at){[0,.17,.34].forEach(d=>ringBell(at+d))}
 function beep(){if(document.hidden)return;try{if(rawEl&&!customBuf){playRaw();return}if(!audioCtx)return;if(audioCtx.state!=='running'){const t0=Date.now();audioCtx.resume().then(()=>{if(audioCtx.state==='running'&&Date.now()-t0<1500&&!document.hidden)beepNow()}).catch(()=>{});return}beepNow()}catch(e){}}
-const APPV='11.12. 13:36'
+const APPV='16.12. 14:35'
 let _updChk=0;async function checkUpdate(){if(location.hostname!=='donpntlc.github.io'||Date.now()-_updChk<60000)return;_updChk=Date.now();try{const t=await (await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;
  if(!S.active){toast('Neue Version wird geladen …');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),900)}else toast('Neue Version da. Nach dem Training App neu öffnen.')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,4000);
@@ -1332,6 +1341,10 @@ const ACT={
   'ex-cat':(el)=>{S.exCat=el.dataset.v;renderMain()},
   'pay-open':()=>{S.payWhy='';S.payNeed=tier()==='free'?'pro':'coach';openSheet({type:'pay'})},
   tab:(el)=>{S.tab=el.dataset.v;renderNav();renderMain();pageScroll(0,0)},
+  'fill-open':()=>openSheet({type:'fill'}),
+  'fill-tpl':(el)=>{S.sheet.tid=S.sheet.tid===el.dataset.v?null:el.dataset.v;const st=$('#sheet').scrollTop;renderSheet();$('#sheet').scrollTop=st},
+  'fill-r':(el)=>fillFrom(S.routines.find(x=>x.id===el.dataset.v),el.dataset.v),
+  'fill-t':(el)=>{const tp=tplById(el.dataset.v);fillFrom(tp&&tp.days[+el.dataset.i])},
   'start-empty':()=>startWorkout(defaultName(),[]),
   'start-r':(el)=>{if(S.active)return toast('Beende zuerst das laufende Training.');const r=S.routines.find(x=>x.id===el.dataset.v);startWorkout(r.name,r.exercises.map(e=>({name:e.name,rest:e.rest||S.restDefault,sets:planSets(e),note:e.note||lastNotes(e.name).note,next:e.next!=null?e.next:lastNotes(e.name).next,nextDate:e.next!=null?(e.nextDate||null):lastNotes(e.name).nextDate,uni:!!e.uni,uniRest:e.uniRest,uniStart:e.uniStart,ss:e.ss,zone:e.zone||null,target:e.target||lastNotes(e.name).target||TARGETS[e.name]||''})),r.id);applyGoals();if(el.dataset.away){S.active.away=true;saveActive();renderMain()}if(r.note){S.active.note=r.note;saveActive();renderMain()}},
   'add-ex':()=>{S.pq='';S.pcat='';openSheet({type:'picker',target:'active'})},
