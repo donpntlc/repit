@@ -153,6 +153,10 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **Tag aus Vorlage starten (16.12. 16:40):** Training-Reiter → Knopf „Tag aus Vorlage starten“ (zwischen „Leeres Training starten“ und EMOM, `fill-open`) und im leeren Training die Karte „Mit Routine / Vorlage füllen“. Sheet `fill` (`sFill`): Meine Routinen, Vorlagen aufklappbar mit allen Tagen, Für Kunden. `fillFrom(day,rid)` startet das Training mit den Übungen (`planSets` + `applyGoalsEx`, Name/Notiz des Tages) bzw. füllt das leere. **Dean will kein Nachladen, wenn schon Übungen drin sind** (Knopf „+ Tag dazu“ wieder entfernt, `fillFrom` blockt dann).
 
+### Erledigt 17.12. (APPV „17.12. 14:31")
+- **1er-Split: Schrägbankdrücken (Kurzhantel) → (Maschine)** (Deans Wunsch): In `fGK()` ist die Brustübung jetzt `Schrägbankdrücken (Maschine)` (8–12, 1 W + 2 Sätze, 120 s). Neue Übung in `LIB` (Brust), `EXDESC` („sitzt an der Schrägdrück-Maschine …", obere Brust), `SUBS` → Brust/Obere Brust und `IMG_ALIAS` → Bild von „Schrägbankdrücken (Langhantel)" (eigenes Bild fehlt noch). Notiz: Sitz so einstellen, dass die Griffe auf Höhe der oberen Brust sind.
+- **Offen (Bild):** eigenes Bild m/w für „Schrägbankdrücken (Maschine)" (Schrägdrück-Maschine, Griffe auf Höhe obere Brust).
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
