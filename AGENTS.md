@@ -159,6 +159,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **28.12. 09:53 Home-Workout-Vorlagen** (`fHome()` → m0/m1/w0/w1): „Home Mann – Ohne Geräte“, „Home Mann – Kurzhanteln“, „Home Frau – Ohne Geräte“ (Po & Beine Fokus), „Home Frau – Kurzhanteln“. Je 2 Tage A/B im Wechsel, 6–7 Übungen, jede mit Ausführungs-Notiz. Home-Varianten mit eigenem Verlauf: „Dips · Stuhl“, „Hip Thrust · Boden/Kurzhantel/einbeinig“, „Kniebeuge · Goblet/Sumo“, „Rumänisches Kreuzheben · Kurzhantel“, „Liegestütze · eng“. Klimmzüge mit Hinweis Tisch-Rudern ohne Türreck.
 
+- **28.12. 10:50 Cardio im Routinen-Editor:** `sRx` erkennt `isCardio(e)` → „Ziel (Minuten)“, nur Minuten-Feld (plan.reps), Pulszone-Chips (`rx-zone`, speichert `e.zone`), keine kg/Satz-/Pause-Felder. Zone + Minuten kommen beim Start ins Training (start-r kopiert `zone`).
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
