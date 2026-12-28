@@ -157,6 +157,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 - **1er-Split: Schrägbankdrücken (Kurzhantel) → (Maschine)** (Deans Wunsch): In `fGK()` ist die Brustübung jetzt `Schrägbankdrücken (Maschine)` (8–12, 1 W + 2 Sätze, 120 s). Neue Übung in `LIB` (Brust), `EXDESC` („sitzt an der Schrägdrück-Maschine …", obere Brust), `SUBS` → Brust/Obere Brust und `IMG_ALIAS` → Bild von „Schrägbankdrücken (Langhantel)" (eigenes Bild fehlt noch). Notiz: Sitz so einstellen, dass die Griffe auf Höhe der oberen Brust sind.
 - **Offen (Bild):** eigenes Bild m/w für „Schrägbankdrücken (Maschine)" (Schrägdrück-Maschine, Griffe auf Höhe obere Brust).
 
+- **28.12. 09:53 Home-Workout-Vorlagen** (`fHome()` → m0/m1/w0/w1): „Home Mann – Ohne Geräte“, „Home Mann – Kurzhanteln“, „Home Frau – Ohne Geräte“ (Po & Beine Fokus), „Home Frau – Kurzhanteln“. Je 2 Tage A/B im Wechsel, 6–7 Übungen, jede mit Ausführungs-Notiz. Home-Varianten mit eigenem Verlauf: „Dips · Stuhl“, „Hip Thrust · Boden/Kurzhantel/einbeinig“, „Kniebeuge · Goblet/Sumo“, „Rumänisches Kreuzheben · Kurzhantel“, „Liegestütze · eng“. Klimmzüge mit Hinweis Tisch-Rudern ohne Türreck.
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
