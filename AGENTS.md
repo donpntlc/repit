@@ -161,6 +161,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **28.12. 10:50 Cardio im Routinen-Editor:** `sRx` erkennt `isCardio(e)` → „Ziel (Minuten)“, nur Minuten-Feld (plan.reps), Pulszone-Chips (`rx-zone`, speichert `e.zone`), keine kg/Satz-/Pause-Felder. Zone + Minuten kommen beim Start ins Training (start-r kopiert `zone`).
 
+- **29.12. 11:12 Eigene Notizen haben Vorrang:** Beim Start einer Routine / „Tag aus Vorlage“ nimmt die Übung zuerst die letzte eigene Notiz aus dem Verlauf (`ownNote(name)` = jüngste nicht-leere Notiz), erst wenn keine da ist die Notiz aus Plan/Vorlage. Migration `own1` stellt im laufenden Training Notizen zurück, die nur die Plan-Notiz waren. **Regel: Plan-/Vorlagen-Notizen dürfen Deans eigene Notizen nie überschreiben.**
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
