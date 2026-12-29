@@ -163,6 +163,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **29.12. 11:12 Eigene Notizen haben Vorrang:** Beim Start einer Routine / „Tag aus Vorlage“ nimmt die Übung zuerst die letzte eigene Notiz aus dem Verlauf (`ownNote(name)` = jüngste nicht-leere Notiz), erst wenn keine da ist die Notiz aus Plan/Vorlage. Migration `own1` stellt im laufenden Training Notizen zurück, die nur die Plan-Notiz waren. **Regel: Plan-/Vorlagen-Notizen dürfen Deans eigene Notizen nie überschreiben.**
 
+- **29.12. 11:19 Notiz auswählen:** Übungsansicht (`notesBlock`): „Meine Notizen“ (Zuletzt + Ältere) und „Notizen aus Plan / Vorlage“ (`planNotes`: alle Routinen + Vorlagen mit dieser Übung). Bei jeder Notiz „Im Training verwenden“ (`note-use`) → `S.noteSel[name]` (gespeichert in hantelbuch.v1 `noteSel`), sofort ins laufende Training. Start nutzt `curNote()` = noteSel → ownNote → Plan. `noteSel` wird nach dem Training gelöscht (dann ist die Notiz eh die eigene). Geräte-Einstellungen und Fotos (`S.gear`) hängen am Übungsnamen und werden von Vorlagen nie überschrieben.
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
