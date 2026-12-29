@@ -165,6 +165,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **29.12. 11:19 Notiz auswählen:** Übungsansicht (`notesBlock`): „Meine Notizen“ (Zuletzt + Ältere) und „Notizen aus Plan / Vorlage“ (`planNotes`: alle Routinen + Vorlagen mit dieser Übung). Bei jeder Notiz „Im Training verwenden“ (`note-use`) → `S.noteSel[name]` (gespeichert in hantelbuch.v1 `noteSel`), sofort ins laufende Training. Start nutzt `curNote()` = noteSel → ownNote → Plan. `noteSel` wird nach dem Training gelöscht (dann ist die Notiz eh die eigene). Geräte-Einstellungen und Fotos (`S.gear`) hängen am Übungsnamen und werden von Vorlagen nie überschrieben.
 
+- **29.12. 11:31 Einseitig automatisch:** Übungen mit „Single Arm/Leg“, „One Arm/Leg“, „einarmig“, „einbeinig“, „unilateral“ im Namen (`isUniName`, `UNI_RE`) bekommen im Training automatisch „Einseitig an“ (Wechsel 0:15), über `autoUni()` in `vActive` (einmal pro Übung, Flag `uniChk`). Schaltet Dean es aus, merkt sich das die Routine (`uniOff`), dann nicht mehr automatisch.
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
