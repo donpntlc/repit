@@ -711,9 +711,8 @@ function fBB(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...
  {id:'bb-3',name:'Tag 3 – Schultern & Trizeps',note:N,exercises:[
   D('shoulder warm up cable','10-12',2,0,45),
   D('Shoulder Press Dumbbell','6-8',1,3,150,'Vordere Schulter.'),
-  D('Seitheben am Kabel','10-12',0,2,60,'Seitliche Schulter. Konstante Spannung, kontrolliert ablassen.'),
+  D('Seitheben am Kabel','10-12',0,2,60,'Seitliche Schulter. Am Turm, Rolle leicht unter Hüfthöhe, Kabel läuft hinter dem Rücken zur äusseren Hand. Ca. 30° schräg zum Turm stehen, Arm fast gestreckt seitlich bis Schulterhöhe, langsam runter.'),
   D('Front Raise (Dumbbell)','10-12',0,2,60,'Vordere Schulter. Bis Schulterhöhe, kein Schwung, kontrolliert ablassen.'),
-  D('Reverse Fly (Cable)','10-12',0,2,60,'Hintere Schulter.'),
   D('Triceps Pushdown (Cable - Straight Bar)','10-12',0,3,75),
   D('Triceps Extension (Cable)','10-12',0,3,75,'Über Kopf, langer Trizepskopf.'),
   ]},
@@ -1019,7 +1018,7 @@ function ringBell(at){const c=audioCtx,T=c.currentTime+at,out=c.createDynamicsCo
  [[1,1],[2.76,.55],[5.4,.32],[8.93,.18],[13.3,.08]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880*r;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(1.1*a,T+.003);g.gain.exponentialRampToValueAtTime(.0001,T+.75/Math.sqrt(r));o.connect(g);g.connect(out);o.start(T);o.stop(T+.8)})}
 function boxBell(at){[0,.17,.34].forEach(d=>ringBell(at+d))}
 function beep(){if(document.hidden)return;try{if(rawEl&&!customBuf){playRaw();return}if(!audioCtx)return;if(audioCtx.state!=='running'){const t0=Date.now();audioCtx.resume().then(()=>{if(audioCtx.state==='running'&&Date.now()-t0<1500&&!document.hidden)beepNow()}).catch(()=>{});return}beepNow()}catch(e){}}
-const APPV='30.12. 08:54'
+const APPV='30.12. 10:08'
 let _updChk=0;async function checkUpdate(){if(location.hostname!=='donpntlc.github.io'||Date.now()-_updChk<60000)return;_updChk=Date.now();try{const t=await (await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;
  if(!S.active){toast('Neue Version wird geladen …');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),900)}else toast('Neue Version da. Nach dem Training App neu öffnen.')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,4000);
@@ -1085,6 +1084,7 @@ function migrate(){S.seeded=S.seeded||[];let ch=false;
  if(!S.seeded.includes('lpd1')){for(const r of S.routines){if(!/Tag 2 – Rücken komplett/.test(r.name||''))continue;const ex=r.exercises.filter(e=>e.name!=='Cable Pulldown');if(!ex.some(e=>e.name==='Lat Pulldown (Single Arm)')){const k=ex.findIndex(e=>e.name==='Reverse Fly (Cable)');ex.splice(k<0?1:k+1,0,{name:'Lat Pulldown (Single Arm)',target:'6-10',sets:3,rest:90,note:'Kniend, einarmig. Griff von oben schräg zur Hüfte ziehen, Ellbogen nah am Körper, Lat komplett zusammenziehen. Oben ganz strecken. Wenn die Unterarme limitieren: Zughilfe.',plan:Array(3).fill(0).map(()=>({kg:'',reps:'',rest:90}))})}r.exercises=ex}S.seeded.push('lpd1');ch=true}
  if(!S.seeded.includes('own1')){if(S.active){const rt=S.routines.find(x=>x.id===S.active.routineId);for(const e of S.active.exercises){const own=ownNote(e.name);const re=rt&&rt.exercises.find(x=>x.name===e.name);if(own&&e.note!==own&&(!e.note||(re&&re.note===e.note)))e.note=own}try{saveActive()}catch(err){}}S.seeded.push('own1');ch=true}
  if(!S.seeded.includes('bbswap1')){const L=S.routines.find(r=>r.name==='Tag 3 – Beine komplett'),C=S.routines.find(r=>r.name==='Tag 4 – Brust & Bizeps (Volumen)');if(L&&C){L.name='Tag 4 – Beine komplett';C.name='Tag 3 – Brust & Bizeps (Volumen)';const a=S.routines.indexOf(L),b=S.routines.indexOf(C);S.routines[a]=C;S.routines[b]=L}S.seeded.push('bbswap1');ch=true}
+ if(!S.seeded.includes('shtag3a')){for(const r of S.routines){if(!/^Tag \d – Schultern/.test(r.name||''))continue;r.exercises=r.exercises.filter(e=>e.name!=='Reverse Fly (Cable)');const k=r.exercises.findIndex(e=>e.name==='Lateral Raise (Dumbbell)');if(k>=0){const o=r.exercises[k];r.exercises[k]={...o,name:'Seitheben am Kabel',note:'Seitliche Schulter. Am Turm, Rolle leicht unter Hüfthöhe, Kabel läuft hinter dem Rücken zur äusseren Hand. Ca. 30° schräg zum Turm stehen, Arm fast gestreckt seitlich bis Schulterhöhe, langsam runter.'}}}S.seeded.push('shtag3a');ch=true}
  if(!S.seeded.includes('cpc1')){const O='Chest Press (Band)',N='Chest Press (Cable)';const rn=n=>typeof n==='string'&&n.indexOf(O)===0?N+n.slice(O.length):n;
   for(const r of S.routines)for(const e of r.exercises)e.name=rn(e.name);
   if(S.active)for(const e of S.active.exercises)e.name=rn(e.name);
