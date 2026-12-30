@@ -167,6 +167,7 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **29.12. 11:31 Einseitig automatisch:** Übungen mit „Single Arm/Leg“, „One Arm/Leg“, „einarmig“, „einbeinig“, „unilateral“ im Namen (`isUniName`, `UNI_RE`) bekommen im Training automatisch „Einseitig an“ (Wechsel 0:15), über `autoUni()` in `vActive` (einmal pro Übung, Flag `uniChk`). Schaltet Dean es aus, merkt sich das die Routine (`uniOff`), dann nicht mehr automatisch.
 
+- **30.12. 10:21:** Decline Crunch → Dragon Flag (3–6) in Deans Routine „Tag 3 – Schultern…“ (Migration `dflag1`).
 - **30.12. 10:08 Tag 3 Schultern:** Reverse Fly raus, Lateral Raise (Dumbbell) → „Seitheben am Kabel“ (Kabel hinter dem Rücken, Rolle unter Hüfthöhe, 30° schräg), in Vorlage + Migration `shtag3a` für Deans Routine „Tag 3 – Schultern…“.
 - **30.12. 08:54 Brust & Bizeps Fokus Reihenfolge (wie Deans eigene Routinen):** 1 Brust & Bizeps schwer · 2 Rücken · 3 Schultern & Trizeps · 4 Brust & Bizeps Volumen · 5 Beine (Laufband statt Stairmaster). Grund: Beine nie direkt nach Rücken (unterer Rücken vorbelastet). Deans Routinen hatten diese Reihenfolge schon; Migration `bbswap1` (08:52) greift nur bei den alten Namen „Tag 3 – Beine komplett“/„Tag 4 – Brust…“.
 
