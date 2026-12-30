@@ -167,7 +167,7 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **29.12. 11:31 Einseitig automatisch:** Übungen mit „Single Arm/Leg“, „One Arm/Leg“, „einarmig“, „einbeinig“, „unilateral“ im Namen (`isUniName`, `UNI_RE`) bekommen im Training automatisch „Einseitig an“ (Wechsel 0:15), über `autoUni()` in `vActive` (einmal pro Übung, Flag `uniChk`). Schaltet Dean es aus, merkt sich das die Routine (`uniOff`), dann nicht mehr automatisch.
 
-- **30.12. 08:52 Brust & Bizeps Fokus neue Reihenfolge:** 1 Brust & Bizeps schwer · 2 Rücken · **3 Brust & Bizeps Volumen · 4 Beine** · 5 Schultern & Trizeps (Dean: Beine nie direkt nach Rücken, unterer Rücken vorbelastet). Migration `bbswap1` benennt Deans Routinen um und tauscht ihre Reihenfolge.
+- **30.12. 08:54 Brust & Bizeps Fokus Reihenfolge (wie Deans eigene Routinen):** 1 Brust & Bizeps schwer · 2 Rücken · 3 Schultern & Trizeps · 4 Brust & Bizeps Volumen · 5 Beine (Laufband statt Stairmaster). Grund: Beine nie direkt nach Rücken (unterer Rücken vorbelastet). Deans Routinen hatten diese Reihenfolge schon; Migration `bbswap1` (08:52) greift nur bei den alten Namen „Tag 3 – Beine komplett“/„Tag 4 – Brust…“.
 
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
