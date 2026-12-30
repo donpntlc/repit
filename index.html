@@ -708,15 +708,7 @@ function fBB(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...
   D('Seated Wide-Grip Row (Cable)','6-8',0,3,120,'Dicke oberer Rücken, Ellbogen breit.'),
   D('Seated Close-Grip Row (Cable)','6-8',0,3,120,'Mitte, Schulterblätter am Ende zusammen.'),
   D('Hyperextensions','10-12',0,2,75,'Unterer Rücken, oben nicht überstrecken.')]},
- {id:'bb-3',name:'Tag 3 – Beine komplett',note:N,exercises:[
-  D('Hyperextensions · Aufwärmen','15-20',2,0,60,'Unteren Rücken warm machen, bevor es schwer wird (Hexenschuss vorbeugen). Leicht, langsam, ohne Zusatzgewicht, oben nicht überstrecken.'),
-  D('Deficit Deadlift (Trap Bar)','6-8',1,3,180,'Hüfte, Gesäss, Rücken. Erst wenn der untere Rücken warm ist.'),
-  D('Leg Press','6-8',1,3,150,'Quadrizeps.'),
-  D('Leg Extension (Machine)','10-12',0,3,75,'Quadrizeps isoliert, oben 1 Sek. halten.'),
-  D('Lying Leg Curl (Machine)','8-10',0,3,75,'Beinbeuger.'),
-  D('Hip Adductor (Machine)','10-12',0,2,60),
-  D('Hip Abductor (Machine)','12-15',0,2,60)]},
- {id:'bb-4',name:'Tag 4 – Brust & Bizeps (Volumen)',note:N,exercises:[
+ {id:'bb-3',name:'Tag 3 – Brust & Bizeps (Volumen)',note:N,exercises:[
   D('Schrägbankdrücken (Kurzhantel)','8-10',1,3,120,'Obere Brust. Brust raus, oben 2–3 Finger Abstand.'),
   D('Chest Press Cable 2. (to the ground)','8-10',0,3,90,'Untere Brust.'),
   D('Chest Fly','12-15',0,3,75,'Pump: vorne 1 Sek. zusammendrücken.'),
@@ -724,6 +716,14 @@ function fBB(){const D=(n,t,ws,ns,r,no)=>({name:n,target:t,sets:ws+ns,rest:r,...
   D('Kabelcurls einarmig','10-12',0,3,75,'single arm, 7 ➡️ 6 ➡️ 5, repetitions alternating one side and then the other arm\n\nup to:\n\n1. 13-18 repetitions (7,6,5)\n2: 16-21 (8,7,6)\n3. 19-24 (9,8,7)'),
   D('Hammercurls','10-12',0,3,75,'Brachialis und Unterarm, macht den Oberarm dicker.'),
   D('Ab Wheel','10-15',0,2,60)]},
+ {id:'bb-4',name:'Tag 4 – Beine komplett',note:N,exercises:[
+  D('Hyperextensions · Aufwärmen','15-20',2,0,60,'Unteren Rücken warm machen, bevor es schwer wird (Hexenschuss vorbeugen). Leicht, langsam, ohne Zusatzgewicht, oben nicht überstrecken.'),
+  D('Deficit Deadlift (Trap Bar)','6-8',1,3,180,'Hüfte, Gesäss, Rücken. Erst wenn der untere Rücken warm ist.'),
+  D('Leg Press','6-8',1,3,150,'Quadrizeps.'),
+  D('Leg Extension (Machine)','10-12',0,3,75,'Quadrizeps isoliert, oben 1 Sek. halten.'),
+  D('Lying Leg Curl (Machine)','8-10',0,3,75,'Beinbeuger.'),
+  D('Hip Adductor (Machine)','10-12',0,2,60),
+  D('Hip Abductor (Machine)','12-15',0,2,60)]},
  {id:'bb-5',name:'Tag 5 – Schultern & Trizeps',note:N,exercises:[
   D('shoulder warm up cable','10-12',2,0,45),
   D('Shoulder Press Dumbbell','6-8',1,3,150,'Vordere Schulter.'),
@@ -1019,7 +1019,7 @@ function ringBell(at){const c=audioCtx,T=c.currentTime+at,out=c.createDynamicsCo
  [[1,1],[2.76,.55],[5.4,.32],[8.93,.18],[13.3,.08]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880*r;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(1.1*a,T+.003);g.gain.exponentialRampToValueAtTime(.0001,T+.75/Math.sqrt(r));o.connect(g);g.connect(out);o.start(T);o.stop(T+.8)})}
 function boxBell(at){[0,.17,.34].forEach(d=>ringBell(at+d))}
 function beep(){if(document.hidden)return;try{if(rawEl&&!customBuf){playRaw();return}if(!audioCtx)return;if(audioCtx.state!=='running'){const t0=Date.now();audioCtx.resume().then(()=>{if(audioCtx.state==='running'&&Date.now()-t0<1500&&!document.hidden)beepNow()}).catch(()=>{});return}beepNow()}catch(e){}}
-const APPV='29.12. 11:31'
+const APPV='30.12. 08:52'
 let _updChk=0;async function checkUpdate(){if(location.hostname!=='donpntlc.github.io'||Date.now()-_updChk<60000)return;_updChk=Date.now();try{const t=await (await fetch(location.pathname+'?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;
  if(!S.active){toast('Neue Version wird geladen …');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()),900)}else toast('Neue Version da. Nach dem Training App neu öffnen.')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,4000);
@@ -1081,9 +1081,10 @@ function migrate(){S.seeded=S.seeded||[];let ch=false;
   S.seeded.push('tb1');ch=true;if(!refs)lsSave()}
 
  if(!S.seeded.includes('bbrest1')){const O='Im Kreis 1 → 2 → 3 → 4 → 5, Ruhetage nach Gefühl.',N='Im Kreis 1 → 2 → 3 → 4 → 5. Ruhetag immer nach dem 3. Training: 3 Tage Training, 1 Tag Pause.';const fx=x=>{if(x&&typeof x.note==='string'&&x.note.includes(O))x.note=x.note.replace(O,N)};S.routines.forEach(fx);fx(S.active);if(S.active)try{saveActive()}catch(e){};S.seeded.push('bbrest1');ch=true}
- if(!S.seeded.includes('puemom1')){for(const r of S.routines){if(!/Tag 4 – Brust & Bizeps/.test(r.name||''))continue;const k=r.exercises.findIndex(e=>e.name==='Push Up');if(k<0)continue;const o=r.exercises[k];r.exercises[k]={...o,name:'Push Up · EMOM',target:'10',sets:5,rest:45,note:'EMOM 5 Min: Jede Minute auf der Minute 10 Liegestütze, der Rest der Minute ist Pause. 5 Runden. Wird es leicht, auf 15, 20 oder 25 erhöhen.',plan:Array(5).fill(0).map(()=>({kg:'',reps:'10',rest:45}))}}S.seeded.push('puemom1');ch=true}
+ if(!S.seeded.includes('puemom1')){for(const r of S.routines){if(!/Tag [34] – Brust & Bizeps \(Volumen\)/.test(r.name||''))continue;const k=r.exercises.findIndex(e=>e.name==='Push Up');if(k<0)continue;const o=r.exercises[k];r.exercises[k]={...o,name:'Push Up · EMOM',target:'10',sets:5,rest:45,note:'EMOM 5 Min: Jede Minute auf der Minute 10 Liegestütze, der Rest der Minute ist Pause. 5 Runden. Wird es leicht, auf 15, 20 oder 25 erhöhen.',plan:Array(5).fill(0).map(()=>({kg:'',reps:'10',rest:45}))}}S.seeded.push('puemom1');ch=true}
  if(!S.seeded.includes('lpd1')){for(const r of S.routines){if(!/Tag 2 – Rücken komplett/.test(r.name||''))continue;const ex=r.exercises.filter(e=>e.name!=='Cable Pulldown');if(!ex.some(e=>e.name==='Lat Pulldown (Single Arm)')){const k=ex.findIndex(e=>e.name==='Reverse Fly (Cable)');ex.splice(k<0?1:k+1,0,{name:'Lat Pulldown (Single Arm)',target:'6-10',sets:3,rest:90,note:'Kniend, einarmig. Griff von oben schräg zur Hüfte ziehen, Ellbogen nah am Körper, Lat komplett zusammenziehen. Oben ganz strecken. Wenn die Unterarme limitieren: Zughilfe.',plan:Array(3).fill(0).map(()=>({kg:'',reps:'',rest:90}))})}r.exercises=ex}S.seeded.push('lpd1');ch=true}
  if(!S.seeded.includes('own1')){if(S.active){const rt=S.routines.find(x=>x.id===S.active.routineId);for(const e of S.active.exercises){const own=ownNote(e.name);const re=rt&&rt.exercises.find(x=>x.name===e.name);if(own&&e.note!==own&&(!e.note||(re&&re.note===e.note)))e.note=own}try{saveActive()}catch(err){}}S.seeded.push('own1');ch=true}
+ if(!S.seeded.includes('bbswap1')){const L=S.routines.find(r=>r.name==='Tag 3 – Beine komplett'),C=S.routines.find(r=>r.name==='Tag 4 – Brust & Bizeps (Volumen)');if(L&&C){L.name='Tag 4 – Beine komplett';C.name='Tag 3 – Brust & Bizeps (Volumen)';const a=S.routines.indexOf(L),b=S.routines.indexOf(C);S.routines[a]=C;S.routines[b]=L}S.seeded.push('bbswap1');ch=true}
  if(!S.seeded.includes('cpc1')){const O='Chest Press (Band)',N='Chest Press (Cable)';const rn=n=>typeof n==='string'&&n.indexOf(O)===0?N+n.slice(O.length):n;
   for(const r of S.routines)for(const e of r.exercises)e.name=rn(e.name);
   if(S.active)for(const e of S.active.exercises)e.name=rn(e.name);

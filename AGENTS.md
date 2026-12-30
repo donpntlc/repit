@@ -167,6 +167,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 - **29.12. 11:31 Einseitig automatisch:** Übungen mit „Single Arm/Leg“, „One Arm/Leg“, „einarmig“, „einbeinig“, „unilateral“ im Namen (`isUniName`, `UNI_RE`) bekommen im Training automatisch „Einseitig an“ (Wechsel 0:15), über `autoUni()` in `vActive` (einmal pro Übung, Flag `uniChk`). Schaltet Dean es aus, merkt sich das die Routine (`uniOff`), dann nicht mehr automatisch.
 
+- **30.12. 08:52 Brust & Bizeps Fokus neue Reihenfolge:** 1 Brust & Bizeps schwer · 2 Rücken · **3 Brust & Bizeps Volumen · 4 Beine** · 5 Schultern & Trizeps (Dean: Beine nie direkt nach Rücken, unterer Rücken vorbelastet). Migration `bbswap1` benennt Deans Routinen um und tauscht ihre Reihenfolge.
+
 ### Noch offen (REPIT)
 - **Sprache Englisch** in den Einstellungen (alle Texte, Übungen, Einführung, Hinweise).
 - Bild „Deficit Deadlift (Trap Bar)“ (Trap Bar, erhöht auf Platte) – nutzt bis dahin das Kreuzheben-Bild.
