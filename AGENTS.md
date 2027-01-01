@@ -246,3 +246,6 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 - Jede Satz-Pause kann gelöscht werden (`s.noRest`): Sheet `setrest` hat "Pause löschen (direkt weiter)" / "Pause wieder anschalten"; Zeile zeigt dann grau "Keine Pause · + an". Übungsmenü + Routine-Editor: Chip "Keine Pause" (`e.noRest`, plan[].noRest). Wird in Routine übernommen (planSets, finishWorkout).
 - EMOM-Übung: nach dem letzten Arbeitssatz normale Pausenzeile "Pause danach" (`lastWork(e)`); läuft automatisch, wenn EMOM fertig ist (ausser gelöscht).
 - EMOM-Zeit pro Runde `e.emomSec` (Standard 60, `emS(e)`): Chips im EMOM-Startkasten, im Übungsmenü (…) und im Routine-Editor; während EMOM läuft gesperrt.
+
+### 01.01. 10:46 – Notiz Schrägbankdrücken (Kurzhantel)
+- Text klarer: Hanteln oben nicht zusammenschlagen, 2–3 Finger Abstand zwischen den Hanteln. Migration `fing1` (Routinen + letzte eigene Notiz) und `fingFix` im laufenden Training (Flag `S.active.fing1` in autoUni).
