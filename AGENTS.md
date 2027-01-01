@@ -252,3 +252,6 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 ### 01.01. 11:17 – Pyramiden-EMOM
 - EMOM-Übungen: Knopf "△ Pyramide einstellen" im EMOM-Startkasten und im Übungsmenü → Sheet `pyr` (`sPyr`): Start, Wendepunkt, Ende, Schritt, Wendepunkt 2×, Schnellwahl (10→5→10 usw.), Vorschau mit Runden/Wdh./Dauer. `pyrSeq(a,b,c,st,dbl)`. "Übernehmen" ersetzt die Arbeitssätze (Aufwärmsätze bleiben, kg/Pause vom ersten Satz), max 40 Runden, `e.pyr`. Wird über finishWorkout als Plan in die Routine übernommen.
+
+### 01.01. 11:19 – Pausenzeilen live + ausgegraut
+- `startRest(sec,label,ref)` merkt `S.rest.ref={i,j}` (Satz-Haken + EMOM-Ende). `restRowSync()` (aus tick + renderRest): laufende Pausenzeile `.setrest.live` zählt runter (⏱ m:ss) und füllt die Linien gold; Pausen nach erledigten Sätzen `.past` = ausgegraut. Zeilen haben id `sr-i-j`, data-pre/data-done, Text in <em>.
