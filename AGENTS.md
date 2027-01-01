@@ -274,3 +274,6 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 - EMOM pro Übung per Schalter (`ex-emom`): `e.emomOn` (jede Übung) / `e.emomOff` (Übung mit Variante EMOM ausschalten). `isExEmom` berücksichtigt beide. Zeit-pro-Runde-Chips direkt unter dem Schalter.
 - Pyramide für jede Übung (mit oder ohne EMOM), Knopf im Menü; Sheet-Texte passen sich an (Runden/Sätze).
 - EMOM an schaltet Wechsel-Leiter aus und umgekehrt. emomOn/emomOff werden in Routine übernommen.
+
+### 01.01. 11:40 – "Dips" gelöscht, nur noch "Chest Dip"
+- LIB, Übungsgruppe Untere Brust, EMOM-Park-Liste: Dips → Chest Dip. Migration `dips1`: S.custom ohne Dips; Routinen, Verlauf (Einträge bleiben, nur umbenannt → Verlauf zusammengeführt), laufendes Training "Dips" (+ Varianten, ausser "Dips · Stuhl") → "Chest Dip"; Geräte-Einstellung übernommen. Bild-/Beschreibungs-Keys "Dips" (IMG_ALIAS/EXDESC) bleiben.
