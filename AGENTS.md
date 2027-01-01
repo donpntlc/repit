@@ -263,3 +263,6 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 ### 01.01. 11:26 – Deans eigene Übung zurück: Bicep Curl (Cable)
 - Deans eigene Übung heisst "Bicep Curl (Cable)" (eigene Notiz 7-6-5, Verlauf 43kg×17, 34kg×21). Vorlage Tag 4 nutzt jetzt diesen Namen (ladder 7). Migration `lad2` + `S.active.lad2` (`lad2Fix`): "Kabelcurls einarmig" mit ladder → "Bicep Curl (Cable)" (im Training nur, wenn noch kein Satz fertig; Notiz = ownNote). In Übungskatalog Arme ergänzt.
+
+### 01.01. 11:27 – Leiter selbst einstellen
+- Sheet `lad` (`sLad`): Start, Stufen, Schritt runter, Start-Seite, Vorschau (L/R-Folge, Summe, Ziel Summe-5 bis Summe). `e.ladSeq` (eigene Folge, `ladMk`) hat Vorrang in `ladSteps`. Öffnen: Untertitel "Wechsel-Leiter … ⚙" antippen oder Übungsmenü "⚙ Leiter selbst einstellen". Feste Chips setzen ladSeq zurück. ladSeq wird in Routine übernommen.
