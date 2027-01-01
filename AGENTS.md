@@ -241,3 +241,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 - **Zwei verschwundene Funktionen in SOL Tracker wiederherstellen** (sehr wichtig für Dean). Ursache gefunden: das Repo wurde von `main` auf den älteren Branch `master` umgestellt. Der vollständige Stand (Stash vom 21.06.) ist als Branch **`restore-sol`** gesichert. Genaue Schritte stehen in **`CURSOR_RESTORE.md`** im Repo:
   1. **Einkaufsliste**
   2. **„Füllen“:** Man tippt auf ein Makro bzw. auf kcal (Kohlenhydrate, Kalorien, Eiweiss, Fett …) und dann auf „Füllen“. Die App füllt bis zur Zielmitte auf und sagt, wie viel Gramm man vom gewählten Lebensmittel noch nehmen kann.
+
+### 01.01. 10:31 – Pause löschen/an + EMOM-Zeit
+- Jede Satz-Pause kann gelöscht werden (`s.noRest`): Sheet `setrest` hat "Pause löschen (direkt weiter)" / "Pause wieder anschalten"; Zeile zeigt dann grau "Keine Pause · + an". Übungsmenü + Routine-Editor: Chip "Keine Pause" (`e.noRest`, plan[].noRest). Wird in Routine übernommen (planSets, finishWorkout).
+- EMOM-Übung: nach dem letzten Arbeitssatz normale Pausenzeile "Pause danach" (`lastWork(e)`); läuft automatisch, wenn EMOM fertig ist (ausser gelöscht).
+- EMOM-Zeit pro Runde `e.emomSec` (Standard 60, `emS(e)`): Chips im EMOM-Startkasten, im Übungsmenü (…) und im Routine-Editor; während EMOM läuft gesperrt.
