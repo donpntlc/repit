@@ -255,3 +255,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 ### 01.01. 11:19 – Pausenzeilen live + ausgegraut
 - `startRest(sec,label,ref)` merkt `S.rest.ref={i,j}` (Satz-Haken + EMOM-Ende). `restRowSync()` (aus tick + renderRest): laufende Pausenzeile `.setrest.live` zählt runter (⏱ m:ss) und füllt die Linien gold; Pausen nach erledigten Sätzen `.past` = ausgegraut. Zeilen haben id `sr-i-j`, data-pre/data-done, Text in <em>.
+
+### 01.01. 11:24 – Wechsel-Leiter (Kabelcurls einarmig, Deans 7-6-5-Schema)
+- `e.ladder` = Startzahl (7 → Schritte 7,6,5; `ladSteps`). Unter jedem Satz Reihe `ladLine`: L7 R7 L6 R6 L5 R5 (Start-Seite = uniStart), antippen hakt Schritt ab (`lad-step`, `s.lad`); alle durch → Satz fertig, Wdh. = Summe pro Arm, Pause startet. Haken direkt = Wdh. Summe (oder eigene Zahl). Keine Halb-Haken/Seitenwechsel-Pause bei Leiter.
+- Übungsmenü: Wechsel-Leiter Aus / 5→4→3 … 10→9→8 (setzt Ziel 3v-8 bis 3v-3). Übernahme in Routine (start-r, fillFrom, finishWorkout).
+- Vorlage fBB Tag 4: Kabelcurls einarmig ladder 7, Ziel 13-18, Notiz mit Stufen. Migration `lad1` (Routinen) + `S.active.lad1` (laufendes Training) über `ladFix`; ersetzt nur alte Vorlagen-Notiz (Dehnung…/single arm…).
