@@ -260,3 +260,6 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 - `e.ladder` = Startzahl (7 → Schritte 7,6,5; `ladSteps`). Unter jedem Satz Reihe `ladLine`: L7 R7 L6 R6 L5 R5 (Start-Seite = uniStart), antippen hakt Schritt ab (`lad-step`, `s.lad`); alle durch → Satz fertig, Wdh. = Summe pro Arm, Pause startet. Haken direkt = Wdh. Summe (oder eigene Zahl). Keine Halb-Haken/Seitenwechsel-Pause bei Leiter.
 - Übungsmenü: Wechsel-Leiter Aus / 5→4→3 … 10→9→8 (setzt Ziel 3v-8 bis 3v-3). Übernahme in Routine (start-r, fillFrom, finishWorkout).
 - Vorlage fBB Tag 4: Kabelcurls einarmig ladder 7, Ziel 13-18, Notiz mit Stufen. Migration `lad1` (Routinen) + `S.active.lad1` (laufendes Training) über `ladFix`; ersetzt nur alte Vorlagen-Notiz (Dehnung…/single arm…).
+
+### 01.01. 11:26 – Deans eigene Übung zurück: Bicep Curl (Cable)
+- Deans eigene Übung heisst "Bicep Curl (Cable)" (eigene Notiz 7-6-5, Verlauf 43kg×17, 34kg×21). Vorlage Tag 4 nutzt jetzt diesen Namen (ladder 7). Migration `lad2` + `S.active.lad2` (`lad2Fix`): "Kabelcurls einarmig" mit ladder → "Bicep Curl (Cable)" (im Training nur, wenn noch kein Satz fertig; Notiz = ownNote). In Übungskatalog Arme ergänzt.
