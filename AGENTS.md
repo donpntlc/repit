@@ -266,3 +266,6 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 ### 01.01. 11:27 – Leiter selbst einstellen
 - Sheet `lad` (`sLad`): Start, Stufen, Schritt runter, Start-Seite, Vorschau (L/R-Folge, Summe, Ziel Summe-5 bis Summe). `e.ladSeq` (eigene Folge, `ladMk`) hat Vorrang in `ladSteps`. Öffnen: Untertitel "Wechsel-Leiter … ⚙" antippen oder Übungsmenü "⚙ Leiter selbst einstellen". Feste Chips setzen ladSeq zurück. ladSeq wird in Routine übernommen.
+
+### 01.01. 11:29 – Laufende Pause grün, ein Balken
+- `.setrest.live`: wie EMOM-Linie, grün, nur linker Balken (füllt sich), Zeit rechts, kein ⏱. Noch nicht gestartet = gold wie bisher, vorbei = grau.
