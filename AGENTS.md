@@ -269,3 +269,8 @@ Stufe 4 heißt „Alles gegeben | Muskelversagen“, Zahl im ausgewählten Kreis
 
 ### 01.01. 11:29 – Laufende Pause grün, ein Balken
 - `.setrest.live`: wie EMOM-Linie, grün, nur linker Balken (füllt sich), Zeit rechts, kein ⏱. Noch nicht gestartet = gold wie bisher, vorbei = grau.
+
+### 01.01. 11:35 – Übungsmenü: alles selbst an/aus
+- EMOM pro Übung per Schalter (`ex-emom`): `e.emomOn` (jede Übung) / `e.emomOff` (Übung mit Variante EMOM ausschalten). `isExEmom` berücksichtigt beide. Zeit-pro-Runde-Chips direkt unter dem Schalter.
+- Pyramide für jede Übung (mit oder ohne EMOM), Knopf im Menü; Sheet-Texte passen sich an (Runden/Sätze).
+- EMOM an schaltet Wechsel-Leiter aus und umgekehrt. emomOn/emomOff werden in Routine übernommen.
